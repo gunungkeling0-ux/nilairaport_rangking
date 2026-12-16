@@ -146,15 +146,22 @@
     </header>
 
     <!-- Banner Informasi Peran Auth Aktif -->
-    <div id="authRoleBanner" class="bg-slate-900 text-slate-200 border-b border-slate-800 text-[11px] no-print">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2 min-w-0">
-                <span id="authRolePill" class="px-2 py-0.5 rounded-md font-bold bg-indigo-500/25 text-indigo-200 border border-indigo-400/30">AUTH: ADMIN</span>
-                <span id="authRoleDesc" class="text-slate-300 truncate">Akses penuh: kelola akun/profil Guru & Wali Kelas, mata pelajaran, periode, database & backup.</span>
+    <div id="authRoleBanner" class="bg-slate-900 text-slate-100 border-b border-slate-800 text-[11px]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span id="authRolePill" class="px-2 py-0.5 rounded-md font-bold bg-indigo-500/25 text-indigo-200 border border-indigo-400/30">AUTH: ADMIN</span>
+                    <span id="authRoleDesc" class="text-slate-300 truncate">Akses penuh: kelola akun/profil Guru & Wali Kelas, mata pelajaran, periode, database & backup.</span>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                    <button type="button" id="btnBannerAdminCrud" onclick="openAdminCrudModal('subjects')" class="text-emerald-300 hover:text-emerald-200 font-semibold">
+                        <i class="fa-solid fa-database mr-1"></i>CRUD Admin
+                    </button>
+                    <button type="button" onclick="openAuthModal()" class="text-amber-300 hover:text-amber-200 font-semibold">
+                        <i class="fa-solid fa-right-left mr-1"></i>Ganti Peran Auth
+                    </button>
+                </div>
             </div>
-            <button type="button" onclick="openAuthModal()" class="text-amber-300 hover:text-amber-200 font-semibold shrink-0">
-                <i class="fa-solid fa-right-left mr-1"></i>Ganti Peran Auth
-            </button>
         </div>
     </div>
 
@@ -239,6 +246,10 @@
                         <p class="text-xs text-slate-500 mt-0.5">Pilih salah satu mata pelajaran di bawah ini untuk mengelola TP, menginput nilai bertahap, atau mencetak program remedial.</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" id="btnHomeAdminCrud" onclick="openAdminCrudModal('subjects')" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-xl transition shrink-0">
+                            <i class="fa-solid fa-database"></i>
+                            <span>CRUD Admin</span>
+                        </button>
                         <button type="button" id="btnHomeManageStaff" onclick="openStaffProfilesModal()" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded-xl transition shrink-0">
                             <i class="fa-solid fa-user-plus"></i>
                             <span>Kelola Guru & Wali Kelas</span>
@@ -863,6 +874,167 @@
                 </div>
             </section>
         </main>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL CRUD ADMIN YANG DISESUAIKAN                                     -->
+    <!-- ===================================================================== -->
+    <div id="adminCrudModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-2xl max-w-3xl w-full p-6 shadow-xl border border-slate-200 space-y-4 max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div>
+                    <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-user-shield text-indigo-600"></i>
+                        <span>Panel CRUD Admin (Disesuaikan)</span>
+                    </h3>
+                    <p class="text-xs text-slate-500 mt-0.5">Kelola Mata Pelajaran & Kelas, Master Siswa Lintas Mapel, serta Profil Guru & Wali Kelas.</p>
+                </div>
+                <button type="button" onclick="closeModal('adminCrudModal')" class="text-slate-400 hover:text-slate-600">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 p-1 bg-slate-100 rounded-xl border border-slate-200 text-xs font-semibold">
+                <button type="button" id="adminCrudTabSubjects" onclick="switchAdminCrudTab('subjects')" class="py-2 px-3 rounded-lg bg-white text-indigo-700 shadow-xs transition">
+                    <i class="fa-solid fa-book-open mr-1"></i>Mapel & Kelas
+                </button>
+                <button type="button" id="adminCrudTabStudents" onclick="switchAdminCrudTab('students')" class="py-2 px-3 rounded-lg text-slate-600 hover:text-slate-900 transition">
+                    <i class="fa-solid fa-users mr-1"></i>Master Siswa
+                </button>
+                <button type="button" id="adminCrudTabStaff" onclick="switchAdminCrudTab('staff')" class="py-2 px-3 rounded-lg text-slate-600 hover:text-slate-900 transition">
+                    <i class="fa-solid fa-id-badge mr-1"></i>Guru & Wali Kelas
+                </button>
+            </div>
+
+            <div id="adminCrudPanelSubjects" class="space-y-4">
+                <form onsubmit="saveAdminSubjectCrud(event)" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span id="adminSubjectFormTitle" class="text-xs font-bold text-slate-800">Tambah Mata Pelajaran / Kelas</span>
+                        <button type="button" id="adminSubjectCancelEditBtn" onclick="resetAdminSubjectForm()" class="hidden text-[11px] font-semibold text-slate-500 hover:text-slate-800">
+                            Batal Edit
+                        </button>
+                    </div>
+                    <input type="hidden" id="adminSubjectEditId">
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+                        <div class="sm:col-span-2">
+                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nama Mata Pelajaran *</label>
+                            <input type="text" id="adminSubjectNameInput" required placeholder="Contoh: Informatika / Fisika"
+                                class="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Kategori</label>
+                            <select id="adminSubjectCategoryInput" class="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <option value="umum">Mapel Umum</option>
+                                <option value="produktif">Produktif / Kejuruan</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">KKTP</label>
+                            <input type="number" id="adminSubjectKktpInput" min="0" max="100" value="75"
+                                class="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-44">
+                                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Kelas / Fase</label>
+                                <input type="text" id="adminSubjectClassInput" placeholder="X-A / Fase E"
+                                    class="w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                            <label id="adminSubjectCopyStudentsWrap" class="flex items-center gap-1.5 text-xs text-slate-600 pt-4 cursor-pointer">
+                                <input type="checkbox" id="adminSubjectCopyStudentsCheckbox" checked class="rounded text-indigo-600">
+                                <span>Salin siswa dari mapel aktif</span>
+                            </label>
+                        </div>
+                        <button type="submit" id="adminSubjectSubmitBtn" class="px-4 py-2 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl transition">
+                            <i class="fa-solid fa-plus mr-1"></i>Simpan Mapel
+                        </button>
+                    </div>
+                </form>
+                <div id="adminSubjectsCrudList" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+            </div>
+
+            <div id="adminCrudPanelStudents" class="hidden space-y-4">
+                <form onsubmit="saveAdminStudentCrud(event)" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span id="adminStudentFormTitle" class="text-xs font-bold text-slate-800">Tambah Siswa ke Seluruh Mata Pelajaran</span>
+                        <button type="button" id="adminStudentCancelEditBtn" onclick="resetAdminStudentForm()" class="hidden text-[11px] font-semibold text-slate-500 hover:text-slate-800">
+                            Batal Edit
+                        </button>
+                    </div>
+                    <input type="hidden" id="adminStudentOriginalKey">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">NIS / NISN</label>
+                            <input type="text" id="adminStudentNisInput" placeholder="0084512999"
+                                class="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nama Lengkap Siswa *</label>
+                            <input type="text" id="adminStudentNameInput" required placeholder="Nama Lengkap Siswa"
+                                class="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                    </div>
+                    <div class="flex justify-end">
+                        <button type="submit" id="adminStudentSubmitBtn" class="px-4 py-2 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl transition">
+                            <i class="fa-solid fa-user-plus mr-1"></i>Simpan Data Siswa
+                        </button>
+                    </div>
+                </form>
+                <div id="adminStudentsCrudList" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+            </div>
+
+            <div id="adminCrudPanelStaff" class="hidden space-y-4">
+                <form onsubmit="saveAdminStaffCrud(event)" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span id="adminStaffFormTitle" class="text-xs font-bold text-slate-800">Tambah Profil Guru / Wali Kelas</span>
+                        <button type="button" id="adminStaffCancelEditBtn" onclick="resetAdminStaffForm()" class="hidden text-[11px] font-semibold text-slate-500 hover:text-slate-800">
+                            Batal Edit
+                        </button>
+                    </div>
+                    <input type="hidden" id="adminStaffEditId">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nama Lengkap & Gelar *</label>
+                            <input type="text" id="adminStaffNameInput" required placeholder="Nama Lengkap & Gelar"
+                                class="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Peran Tugas</label>
+                            <select id="adminStaffRoleInput" class="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <option value="Guru Mapel">Guru Mapel</option>
+                                <option value="Wali Kelas">Wali Kelas</option>
+                                <option value="Guru Mapel & Wali Kelas">Guru Mapel & Wali Kelas</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Kelas Binaan / Ampuan</label>
+                            <input type="text" id="adminStaffClassInput" placeholder="X-A / Fase E"
+                                class="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nama Sekolah</label>
+                            <input type="text" id="adminStaffSchoolInput" placeholder="Nama Sekolah"
+                                class="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                    </div>
+                    <div class="flex justify-end">
+                        <button type="submit" id="adminStaffSubmitBtn" class="px-4 py-2 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl transition">
+                            <i class="fa-solid fa-floppy-disk mr-1"></i>Simpan Profil
+                        </button>
+                    </div>
+                </form>
+                <div id="adminStaffCrudList" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+            </div>
+
+            <div class="flex justify-end pt-2 border-t border-slate-100">
+                <button type="button" onclick="closeModal('adminCrudModal')" class="px-4 py-2 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl">
+                    Tutup Panel Admin
+                </button>
+            </div>
+        </div>
     </div>
 
     <!-- ===================================================================== -->
@@ -3497,10 +3669,14 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
             const btnDeleteSubj = document.getElementById('btnDeleteSubject');
             const btnReset = document.getElementById('btnHeaderReset');
             const btnHomeStaff = document.getElementById('btnHomeManageStaff');
+            const btnHomeCrud = document.getElementById('btnHomeAdminCrud');
+            const btnBannerCrud = document.getElementById('btnBannerAdminCrud');
 
             if (btnDeleteSubj) btnDeleteSubj.classList.toggle('hidden', !isAdmin);
             if (btnReset) btnReset.classList.toggle('hidden', !isAdmin);
             if (btnHomeStaff) btnHomeStaff.classList.toggle('hidden', !isAdmin);
+            if (btnHomeCrud) btnHomeCrud.classList.toggle('hidden', !isAdmin);
+            if (btnBannerCrud) btnBannerCrud.classList.toggle('hidden', !isAdmin);
         }
 
         function switchMode(mode, shouldSave = true) {
@@ -4152,7 +4328,6 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
                 };
             });
 
-            // Urutan peringkat: 1) Rata-rata tertinggi, 2) Kehadiran (total ketidakhadiran S+I+A terkecil, lalu Alpha terkecil), 3) Nilai produktif tertinggi
             list.sort((a, b) => {
                 if (Math.abs(b.average - a.average) > 0.0001) return b.average - a.average;
                 if (a.totalAbsences !== b.totalAbsences) return a.totalAbsences - b.totalAbsences;
@@ -5248,8 +5423,476 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
             saveToDatabase();
             closeModal('resetModal');
             applyAuthRoleUI();
+            renderPeriodSelectors();
             switchMode(appState.mode || 'home', false);
             showToast('Periode aktif direset ke data contoh.');
+        }
+
+        // ==========================================
+        // MODUL LOGIKA CRUD ADMIN YANG DISESUAIKAN
+        // ==========================================
+        function openAdminCrudModal(initialTab = 'subjects') {
+            if (typeof appState !== 'undefined' && appState.authRole !== 'admin') {
+                showToast('Beralihlah ke peran AUTH: ADMIN untuk menggunakan Panel CRUD Admin.', 'warning');
+            }
+            resetAdminSubjectForm();
+            resetAdminStudentForm();
+            resetAdminStaffForm();
+            switchAdminCrudTab(initialTab);
+            openModal('adminCrudModal');
+        }
+
+        function switchAdminCrudTab(tab) {
+            const tabs = ['subjects', 'students', 'staff'];
+            tabs.forEach(t => {
+                const cap = t.charAt(0).toUpperCase() + t.slice(1);
+                const btn = document.getElementById(`adminCrudTab${cap}`);
+                const panel = document.getElementById(`adminCrudPanel${cap}`);
+                if (btn) {
+                    btn.className = t === tab
+                        ? 'py-2 px-3 rounded-lg bg-white text-indigo-700 shadow-xs transition'
+                        : 'py-2 px-3 rounded-lg text-slate-600 hover:text-slate-900 transition';
+                }
+                if (panel) {
+                    panel.classList.toggle('hidden', t !== tab);
+                }
+            });
+
+            if (tab === 'subjects') renderAdminSubjectsCrudList();
+            if (tab === 'students') renderAdminStudentsCrudList();
+            if (tab === 'staff') renderAdminStaffCrudList();
+        }
+
+        function resetAdminSubjectForm() {
+            const editIdEl = document.getElementById('adminSubjectEditId');
+            const titleEl = document.getElementById('adminSubjectFormTitle');
+            const cancelBtn = document.getElementById('adminSubjectCancelEditBtn');
+            const submitBtn = document.getElementById('adminSubjectSubmitBtn');
+            const copyWrap = document.getElementById('adminSubjectCopyStudentsWrap');
+
+            if (editIdEl) editIdEl.value = '';
+            if (titleEl) titleEl.textContent = 'Tambah Mata Pelajaran / Kelas';
+            if (document.getElementById('adminSubjectNameInput')) document.getElementById('adminSubjectNameInput').value = '';
+            if (document.getElementById('adminSubjectCategoryInput')) document.getElementById('adminSubjectCategoryInput').value = 'umum';
+            if (document.getElementById('adminSubjectKktpInput')) document.getElementById('adminSubjectKktpInput').value = '75';
+            if (document.getElementById('adminSubjectClassInput')) {
+                document.getElementById('adminSubjectClassInput').value = appState?.waliMeta?.className || '';
+            }
+            if (document.getElementById('adminSubjectCopyStudentsCheckbox')) {
+                document.getElementById('adminSubjectCopyStudentsCheckbox').checked = true;
+            }
+            if (copyWrap) copyWrap.classList.remove('hidden');
+            if (cancelBtn) cancelBtn.classList.add('hidden');
+            if (submitBtn) submitBtn.innerHTML = `<i class="fa-solid fa-plus mr-1"></i>Simpan Mapel`;
+        }
+
+        function editAdminSubjectCrud(subjectId) {
+            const subj = (appState.subjects || []).find(s => s.id === subjectId);
+            if (!subj) return;
+
+            document.getElementById('adminSubjectEditId').value = subj.id;
+            document.getElementById('adminSubjectFormTitle').textContent = `Edit Mata Pelajaran: ${subj.settings?.subject || ''}`;
+            document.getElementById('adminSubjectNameInput').value = subj.settings?.subject || '';
+            document.getElementById('adminSubjectCategoryInput').value = subj.settings?.category || 'umum';
+            document.getElementById('adminSubjectKktpInput').value = subj.settings?.kktp ?? 75;
+            document.getElementById('adminSubjectClassInput').value = subj.settings?.className || '';
+            document.getElementById('adminSubjectCopyStudentsWrap')?.classList.add('hidden');
+            document.getElementById('adminSubjectCancelEditBtn')?.classList.remove('hidden');
+            const submitBtn = document.getElementById('adminSubjectSubmitBtn');
+            if (submitBtn) submitBtn.innerHTML = `<i class="fa-solid fa-floppy-disk mr-1"></i>Update Mapel`;
+        }
+
+        function saveAdminSubjectCrud(e) {
+            e.preventDefault();
+            const editId = document.getElementById('adminSubjectEditId').value.trim();
+            const name = document.getElementById('adminSubjectNameInput').value.trim();
+            const category = document.getElementById('adminSubjectCategoryInput').value || 'umum';
+            const kktp = Math.max(0, Math.min(100, parseFloat(document.getElementById('adminSubjectKktpInput').value) || 75));
+            const className = document.getElementById('adminSubjectClassInput').value.trim();
+            const copyStudents = Boolean(document.getElementById('adminSubjectCopyStudentsCheckbox')?.checked);
+
+            if (!name) return;
+
+            if (editId) {
+                const subj = (appState.subjects || []).find(s => s.id === editId);
+                if (subj) {
+                    subj.settings = subj.settings || {};
+                    subj.settings.subject = name;
+                    subj.settings.category = category;
+                    subj.settings.kktp = kktp;
+                    subj.settings.className = className;
+                }
+                resetAdminSubjectForm();
+                showToast(`Mata pelajaran "${name}" diperbarui.`);
+            } else {
+                const curSubj = getActiveSubject();
+                const copiedStudents = copyStudents && curSubj
+                    ? (curSubj.students || []).map((st, idx) => ({
+                        id: 'st_ac_' + Date.now() + '_' + idx,
+                        nis: st.nis || '-',
+                        name: st.name,
+                        formatifRaw: '',
+                        tugasRaw: '',
+                        utsRaw: '',
+                        uasRaw: '',
+                        formatifLogs: [],
+                        tugasLogs: [],
+                        utsLogs: [],
+                        uasLogs: [],
+                        uts: 0,
+                        uas: 0,
+                        masteredTpIds: [],
+                        needsHelpTpIds: []
+                    }))
+                    : [];
+
+                const newSubj = {
+                    id: 'subj_' + Date.now(),
+                    settings: {
+                        subject: name,
+                        category,
+                        className: className || appState?.waliMeta?.className || '',
+                        kktp,
+                        proportionalMidterm: false,
+                        weights: { formatif: 25, tugas: 25, uts: 25, uas: 25 }
+                    },
+                    tpList: [],
+                    students: copiedStudents
+                };
+                appState.subjects.push(newSubj);
+                appState.activeSubjectId = newSubj.id;
+                resetAdminSubjectForm();
+                showToast(`Mata pelajaran "${name}" ditambahkan.`);
+            }
+
+            afterAdminCrudChange();
+            renderAdminSubjectsCrudList();
+        }
+
+        function deleteAdminSubjectCrud(subjectId) {
+            if ((appState.subjects || []).length <= 1) {
+                showToast('Minimal harus ada 1 mata pelajaran.', 'warning');
+                return;
+            }
+            appState.subjects = (appState.subjects || []).filter(s => s.id !== subjectId);
+            if (appState.activeSubjectId === subjectId) {
+                appState.activeSubjectId = appState.subjects[0].id;
+            }
+            if (document.getElementById('adminSubjectEditId')?.value === subjectId) {
+                resetAdminSubjectForm();
+            }
+            afterAdminCrudChange();
+            renderAdminSubjectsCrudList();
+            showToast('Mata pelajaran dihapus.');
+        }
+
+        function renderAdminSubjectsCrudList() {
+            const container = document.getElementById('adminSubjectsCrudList');
+            if (!container) return;
+            const list = appState.subjects || [];
+            if (list.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-400 italic py-4 text-center">Belum ada mata pelajaran.</p>`;
+                return;
+            }
+
+            container.innerHTML = list.map(s => {
+                const stg = s.settings || {};
+                const isProd = stg.category === 'produktif';
+                const isActive = s.id === appState.activeSubjectId;
+                return `
+                    <div class="flex items-center justify-between gap-2 p-3 rounded-xl border ${isActive ? 'bg-indigo-50/60 border-indigo-200' : 'bg-slate-50 border-slate-200'} text-xs">
+                        <div class="min-w-0">
+                            <div class="font-bold text-slate-900 truncate">
+                                ${escapeHtml(stg.subject || 'Mapel')}
+                                <span class="ml-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold ${isProd ? 'bg-purple-100 text-purple-800' : 'bg-slate-200 text-slate-700'}">${isProd ? 'Produktif' : 'Umum'}</span>
+                            </div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">Kelas: <b>${escapeHtml(stg.className || '-')}</b> • KKTP: <b>${stg.kktp ?? 75}</b> • Siswa: <b>${(s.students || []).length}</b></div>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" onclick="editAdminSubjectCrud('${s.id}')" class="px-2.5 py-1 text-[11px] font-semibold text-indigo-700 bg-white border border-indigo-200 rounded-lg hover:bg-indigo-50">
+                                <i class="fa-solid fa-pen mr-1"></i>Edit
+                            </button>
+                            <button type="button" onclick="deleteAdminSubjectCrud('${s.id}')" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg" title="Hapus Mapel">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function collectMasterStudentsList() {
+            const map = new Map();
+            (appState.subjects || []).forEach(subj => {
+                (subj.students || []).forEach(st => {
+                    const key = getStudentKey(st.nis, st.name);
+                    if (!map.has(key)) {
+                        map.set(key, { key, nis: st.nis || '-', name: st.name });
+                    } else {
+                        const cur = map.get(key);
+                        if (st.nis && st.nis !== '-') cur.nis = st.nis;
+                        if (st.name) cur.name = st.name;
+                    }
+                });
+            });
+            return Array.from(map.values());
+        }
+
+        function resetAdminStudentForm() {
+            document.getElementById('adminStudentOriginalKey').value = '';
+            document.getElementById('adminStudentFormTitle').textContent = 'Tambah Siswa ke Seluruh Mata Pelajaran';
+            document.getElementById('adminStudentNisInput').value = '';
+            document.getElementById('adminStudentNameInput').value = '';
+            document.getElementById('adminStudentCancelEditBtn')?.classList.add('hidden');
+            const btn = document.getElementById('adminStudentSubmitBtn');
+            if (btn) btn.innerHTML = `<i class="fa-solid fa-user-plus mr-1"></i>Simpan Data Siswa`;
+        }
+
+        function editAdminStudentCrud(encodedKey) {
+            const key = decodeURIComponent(encodedKey);
+            const item = collectMasterStudentsList().find(x => x.key === key);
+            if (!item) return;
+
+            document.getElementById('adminStudentOriginalKey').value = item.key;
+            document.getElementById('adminStudentFormTitle').textContent = `Edit Master Siswa: ${item.name}`;
+            document.getElementById('adminStudentNisInput').value = item.nis === '-' ? '' : item.nis;
+            document.getElementById('adminStudentNameInput').value = item.name;
+            document.getElementById('adminStudentCancelEditBtn')?.classList.remove('hidden');
+            const btn = document.getElementById('adminStudentSubmitBtn');
+            if (btn) btn.innerHTML = `<i class="fa-solid fa-floppy-disk mr-1"></i>Update Siswa`;
+        }
+
+        function saveAdminStudentCrud(e) {
+            e.preventDefault();
+            const origKey = document.getElementById('adminStudentOriginalKey').value.trim();
+            const nis = document.getElementById('adminStudentNisInput').value.trim() || '-';
+            const name = document.getElementById('adminStudentNameInput').value.trim();
+            if (!name) return;
+
+            const matchFn = (st) => {
+                const k = getStudentKey(st.nis, st.name);
+                if (origKey) return k === origKey;
+                return (nis !== '-' && (st.nis || '').toLowerCase() === nis.toLowerCase()) || st.name.toLowerCase() === name.toLowerCase();
+            };
+
+            if (origKey) {
+                (appState.subjects || []).forEach(subj => {
+                    (subj.students || []).forEach(st => {
+                        if (matchFn(st)) {
+                            st.nis = nis;
+                            st.name = name;
+                        }
+                    });
+                });
+                showToast(`Data siswa "${name}" diperbarui di seluruh mapel.`);
+            } else {
+                (appState.subjects || []).forEach((subj, sIdx) => {
+                    subj.students = subj.students || [];
+                    const exists = subj.students.some(st =>
+                        (nis !== '-' && (st.nis || '').toLowerCase() === nis.toLowerCase()) ||
+                        st.name.toLowerCase() === name.toLowerCase()
+                    );
+                    if (!exists) {
+                        subj.students.push({
+                            id: 'st_adm_' + Date.now() + '_' + sIdx,
+                            nis,
+                            name,
+                            formatifRaw: '',
+                            tugasRaw: '',
+                            utsRaw: '',
+                            uasRaw: '',
+                            formatifLogs: [],
+                            tugasLogs: [],
+                            utsLogs: [],
+                            uasLogs: [],
+                            uts: 0,
+                            uas: 0,
+                            masteredTpIds: [],
+                            needsHelpTpIds: []
+                        });
+                    }
+                });
+                showToast(`Siswa "${name}" ditambahkan ke seluruh mapel.`);
+            }
+
+            resetAdminStudentForm();
+            afterAdminCrudChange();
+            renderAdminStudentsCrudList();
+        }
+
+        function deleteAdminStudentCrud(encodedKey) {
+            const key = decodeURIComponent(encodedKey);
+            (appState.subjects || []).forEach(subj => {
+                subj.students = (subj.students || []).filter(st => getStudentKey(st.nis, st.name) !== key);
+            });
+
+            if (document.getElementById('adminStudentOriginalKey')?.value === key) {
+                resetAdminStudentForm();
+            }
+            afterAdminCrudChange();
+            renderAdminStudentsCrudList();
+            showToast('Siswa dihapus dari seluruh mata pelajaran.');
+        }
+
+        function renderAdminStudentsCrudList() {
+            const container = document.getElementById('adminStudentsCrudList');
+            if (!container) return;
+            const list = collectMasterStudentsList();
+            if (list.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-400 italic py-4 text-center">Belum ada data siswa.</p>`;
+                return;
+            }
+
+            container.innerHTML = list.map((st, idx) => `
+                <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                    <div class="min-w-0">
+                        <div class="font-bold text-slate-900 truncate">${idx + 1}. ${escapeHtml(st.name)}</div>
+                        <div class="text-[11px] text-slate-500">NISN: <b>${escapeHtml(st.nis || '-')}</b></div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="editAdminStudentCrud('${encodeURIComponent(st.key)}')" class="px-2.5 py-1 text-[11px] font-semibold text-indigo-700 bg-white border border-indigo-200 rounded-lg hover:bg-indigo-50">
+                            <i class="fa-solid fa-pen mr-1"></i>Edit
+                        </button>
+                        <button type="button" onclick="deleteAdminStudentCrud('${encodeURIComponent(st.key)}')" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg" title="Hapus Siswa">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function resetAdminStaffForm() {
+            document.getElementById('adminStaffEditId').value = '';
+            document.getElementById('adminStaffFormTitle').textContent = 'Tambah Profil Guru / Wali Kelas';
+            document.getElementById('adminStaffNameInput').value = '';
+            document.getElementById('adminStaffRoleInput').value = 'Guru Mapel';
+            document.getElementById('adminStaffClassInput').value = appState?.waliMeta?.className || '';
+            document.getElementById('adminStaffSchoolInput').value = appState?.waliMeta?.schoolName || '';
+            document.getElementById('adminStaffCancelEditBtn')?.classList.add('hidden');
+            const btn = document.getElementById('adminStaffSubmitBtn');
+            if (btn) btn.innerHTML = `<i class="fa-solid fa-floppy-disk mr-1"></i>Simpan Profil`;
+        }
+
+        function editAdminStaffCrud(profId) {
+            const prof = (appState.staffProfiles || []).find(p => p.id === profId);
+            if (!prof) return;
+
+            document.getElementById('adminStaffEditId').value = prof.id;
+            document.getElementById('adminStaffFormTitle').textContent = `Edit Profil: ${prof.name}`;
+            document.getElementById('adminStaffNameInput').value = prof.name || '';
+            document.getElementById('adminStaffRoleInput').value = prof.role || 'Guru Mapel';
+            document.getElementById('adminStaffClassInput').value = prof.className || '';
+            document.getElementById('adminStaffSchoolInput').value = prof.schoolName || '';
+            document.getElementById('adminStaffCancelEditBtn')?.classList.remove('hidden');
+            const btn = document.getElementById('adminStaffSubmitBtn');
+            if (btn) btn.innerHTML = `<i class="fa-solid fa-floppy-disk mr-1"></i>Update Profil`;
+        }
+
+        function saveAdminStaffCrud(e) {
+            e.preventDefault();
+            const editId = document.getElementById('adminStaffEditId').value.trim();
+            const name = document.getElementById('adminStaffNameInput').value.trim();
+            const role = document.getElementById('adminStaffRoleInput').value || 'Guru Mapel';
+            const className = document.getElementById('adminStaffClassInput').value.trim() || '-';
+            const schoolName = document.getElementById('adminStaffSchoolInput').value.trim() || (appState?.waliMeta?.schoolName || 'Sekolah');
+
+            if (!name) return;
+            appState.staffProfiles = appState.staffProfiles || [];
+
+            if (editId) {
+                const prof = appState.staffProfiles.find(p => p.id === editId);
+                if (prof) {
+                    prof.name = name;
+                    prof.role = role;
+                    prof.className = className;
+                    prof.schoolName = schoolName;
+                    if (appState.activeStaffId === prof.id && role.includes('Wali Kelas')) {
+                        appState.waliMeta = appState.waliMeta || {};
+                        appState.waliMeta.teacherName = name;
+                        if (className !== '-') appState.waliMeta.className = className;
+                        appState.waliMeta.schoolName = schoolName;
+                    }
+                }
+                resetAdminStaffForm();
+                showToast(`Profil "${name}" diperbarui.`);
+            } else {
+                const newProf = {
+                    id: 'prof_' + Date.now(),
+                    name,
+                    role,
+                    className,
+                    schoolName
+                };
+                appState.staffProfiles.push(newProf);
+                appState.activeStaffId = newProf.id;
+                if (role.includes('Wali Kelas')) {
+                    appState.waliMeta = appState.waliMeta || {};
+                    appState.waliMeta.teacherName = name;
+                    if (className !== '-') appState.waliMeta.className = className;
+                    appState.waliMeta.schoolName = schoolName;
+                }
+                resetAdminStaffForm();
+                showToast(`Profil "${name}" ditambahkan & diaktifkan.`);
+            }
+
+            afterAdminCrudChange();
+            renderAdminStaffCrudList();
+        }
+
+        function activateAdminStaffCrud(profId) {
+            activateStaffProfile(profId);
+            renderAdminStaffCrudList();
+        }
+
+        function deleteAdminStaffCrud(profId) {
+            appState.staffProfiles = (appState.staffProfiles || []).filter(p => p.id !== profId);
+            if (appState.activeStaffId === profId && appState.staffProfiles.length > 0) {
+                appState.activeStaffId = appState.staffProfiles[0].id;
+            }
+            if (document.getElementById('adminStaffEditId')?.value === profId) {
+                resetAdminStaffForm();
+            }
+            afterAdminCrudChange();
+            renderAdminStaffCrudList();
+            showToast('Profil dihapus.');
+        }
+
+        function renderAdminStaffCrudList() {
+            const container = document.getElementById('adminStaffCrudList');
+            if (!container) return;
+            const list = appState.staffProfiles || [];
+            if (list.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-400 italic py-4 text-center">Belum ada profil guru/wali kelas.</p>`;
+                return;
+            }
+
+            container.innerHTML = list.map(p => {
+                const isActive = p.id === appState.activeStaffId;
+                return `
+                    <div class="flex items-center justify-between gap-2 p-3 rounded-xl border ${isActive ? 'bg-indigo-50/70 border-indigo-200' : 'bg-slate-50 border-slate-200'} text-xs">
+                        <div class="min-w-0">
+                            <div class="font-bold text-slate-900 truncate">
+                                ${escapeHtml(p.name)}
+                                ${isActive ? '<span class="ml-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-600 text-white">Aktif</span>' : ''}
+                            </div>
+                            <div class="text-[11px] text-slate-500 truncate">${escapeHtml(p.role)} • Kelas: <b>${escapeHtml(p.className || '-')}</b> • ${escapeHtml(p.schoolName || '-')}</div>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            ${!isActive ? `<button type="button" onclick="activateAdminStaffCrud('${p.id}')" class="px-2.5 py-1 text-[11px] font-semibold text-indigo-700 bg-white border border-indigo-200 rounded-lg hover:bg-indigo-50">Pilih</button>` : ''}
+                            <button type="button" onclick="editAdminStaffCrud('${p.id}')" class="px-2.5 py-1 text-[11px] font-semibold text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-100">Edit</button>
+                            ${list.length > 1 ? `<button type="button" onclick="deleteAdminStaffCrud('${p.id}')" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg"><i class="fa-solid fa-trash-can"></i></button>` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function afterAdminCrudChange() {
+            saveToLocalStorage();
+            renderSubjectTabs();
+            loadActiveSubjectToUI();
+            renderHomeDashboard();
+            renderWaliRanking();
         }
 
         // Ekspos fungsi ke window agar bisa dipanggil dari atribut inline HTML
@@ -5344,6 +5987,22 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
         window.clearCustomFirebaseConfig = clearCustomFirebaseConfig;
         window.closeModal = closeModal;
         window.copyToClipboard = copyToClipboard;
+
+        window.openAdminCrudModal = openAdminCrudModal;
+        window.switchAdminCrudTab = switchAdminCrudTab;
+        window.resetAdminSubjectForm = resetAdminSubjectForm;
+        window.editAdminSubjectCrud = editAdminSubjectCrud;
+        window.saveAdminSubjectCrud = saveAdminSubjectCrud;
+        window.deleteAdminSubjectCrud = deleteAdminSubjectCrud;
+        window.resetAdminStudentForm = resetAdminStudentForm;
+        window.editAdminStudentCrud = editAdminStudentCrud;
+        window.saveAdminStudentCrud = saveAdminStudentCrud;
+        window.deleteAdminStudentCrud = deleteAdminStudentCrud;
+        window.resetAdminStaffForm = resetAdminStaffForm;
+        window.editAdminStaffCrud = editAdminStaffCrud;
+        window.saveAdminStaffCrud = saveAdminStaffCrud;
+        window.activateAdminStaffCrud = activateAdminStaffCrud;
+        window.deleteAdminStaffCrud = deleteAdminStaffCrud;
 
         // ==========================================
         // INISIALISASI APLIKASI
