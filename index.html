@@ -151,7 +151,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2 min-w-0">
                     <span id="authRolePill" class="px-2 py-0.5 rounded-md font-bold bg-indigo-500/25 text-indigo-200 border border-indigo-400/30">AUTH: ADMIN</span>
-                    <span id="authRoleDesc" class="text-slate-300 truncate">Akses penuh: kelola akun/profil Guru & Wali Kelas, mata pelajaran, periode, database & backup.</span>
+                    <span id="authRoleDesc" class="text-slate-300 truncate">Akses penuh: kelola akun/profil Guru & Wali Kelas, mata pelajaran per kelas, periode, database & backup.</span>
                 </div>
                 <div class="flex items-center gap-3 shrink-0">
                     <button type="button" id="btnBannerAdminCrud" onclick="openAdminCrudModal('subjects')" class="text-emerald-300 hover:text-emerald-200 font-semibold">
@@ -175,18 +175,18 @@
                     <div class="space-y-2.5 max-w-2xl">
                         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-semibold text-indigo-200">
                             <i class="fa-solid fa-sparkles text-amber-400"></i>
-                            <span>Sistem Pengolahan Nilai Kurikulum Merdeka • Multi-Mapel & Wali Kelas</span>
+                            <span>Sistem Pengolahan Nilai Kurikulum Merdeka • 1 Mapel = 1 Kelas Spesifik</span>
                         </div>
                         <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug">
                             Selamat Datang di Pusat Nilai e-Rapor
                         </h2>
                         <p class="text-xs sm:text-sm text-indigo-100/85 leading-relaxed">
-                            Kelola banyak mata pelajaran dan kelas ampuan dalam satu tempat. Input nilai Formatif/Quiz, Tugas, UTS, dan UAS secara bertahap per tanggal, susun deskripsi TP otomatis, hingga cetak leger & peringkat wali kelas.
+                            Setiap kartu mata pelajaran mewakili <b>1 Mapel untuk 1 Kelas tertentu</b> (satu kelas bisa memiliki banyak mapel, dan antar kelas tidak tercampur). Wali kelas dapat mengelola kelas binaan tersendiri sekaligus mengajar di kelas tersebut maupun kelas lain.
                         </p>
                         <div class="flex flex-wrap items-center gap-2.5 pt-2">
                             <button type="button" onclick="openNewSubjectModal()" class="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-bold bg-amber-400 hover:bg-amber-300 text-slate-950 rounded-xl shadow-sm transition">
                                 <i class="fa-solid fa-plus"></i>
-                                <span>Tambah Mata Pelajaran / Kelas</span>
+                                <span>Tambah Mapel & Kelas</span>
                             </button>
                             <button type="button" onclick="switchMode('mapel')" class="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold bg-white/15 hover:bg-white/25 text-white border border-white/20 rounded-xl transition">
                                 <i class="fa-solid fa-pen-to-square"></i>
@@ -202,11 +202,11 @@
                     <div class="grid grid-cols-2 gap-3 shrink-0 lg:w-80">
                         <div class="p-4 rounded-2xl bg-white/10 backdrop-blur-xs border border-white/15">
                             <div class="text-[11px] font-medium text-indigo-200 flex items-center justify-between">
-                                <span>Mapel Diampu</span>
+                                <span>Slot Mapel-Kelas</span>
                                 <i class="fa-solid fa-layer-group text-amber-400"></i>
                             </div>
                             <div id="homeStatTotalSubjects" class="text-2xl font-extrabold mt-1">0</div>
-                            <div class="text-[10px] text-indigo-200/75 mt-0.5">Mata pelajaran & kelas</div>
+                            <div class="text-[10px] text-indigo-200/75 mt-0.5">Pasangan Mapel & Rombel</div>
                         </div>
                         <div class="p-4 rounded-2xl bg-white/10 backdrop-blur-xs border border-white/15">
                             <div class="text-[11px] font-medium text-indigo-200 flex items-center justify-between">
@@ -241,9 +241,9 @@
                     <div>
                         <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
                             <i class="fa-solid fa-book-bookmark text-primary-600"></i>
-                            <span>Daftar Mata Pelajaran & Kelas yang Diampu</span>
+                            <span>Daftar Mata Pelajaran Per Kelas (1 Mapel = 1 Kelas)</span>
                         </h3>
-                        <p class="text-xs text-slate-500 mt-0.5">Pilih salah satu mata pelajaran di bawah ini untuk mengelola TP, menginput nilai bertahap, atau mencetak program remedial.</p>
+                        <p class="text-xs text-slate-500 mt-0.5">Setiap mapel terikat pada 1 kelas spesifik. Satu kelas dapat memiliki beberapa mapel berbeda.</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
                         <button type="button" id="btnHomeAdminCrud" onclick="openAdminCrudModal('subjects')" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-xl transition shrink-0">
@@ -274,10 +274,10 @@
                     <div class="flex items-start justify-between gap-3">
                         <div class="space-y-1">
                             <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-100">
-                                <i class="fa-solid fa-ranking-star"></i> Modul Wali Kelas
+                                <i class="fa-solid fa-ranking-star"></i> Modul Wali Kelas (Kelas Binaan Mandiri)
                             </span>
                             <h3 class="text-base font-bold text-slate-900">Leger Kelas Binaan: <span id="homeWaliClassLabel" class="text-indigo-700">-</span></h3>
-                            <p class="text-xs text-slate-500">Wali Kelas: <b id="homeWaliTeacherLabel" class="text-slate-700">-</b> • Otomatis menggabungkan nilai seluruh mapel, menghitung peringkat kelas, kehadiran S/I/A, ekskul & catatan AI.</p>
+                            <p class="text-xs text-slate-500">Wali Kelas: <b id="homeWaliTeacherLabel" class="text-slate-700">-</b> • Dapat mengelola daftar siswa kelas binaan sendiri, sekaligus menarik nilai otomatis dari seluruh mapel yang sesuai dengan kelas binaan ini.</p>
                         </div>
                         <div class="w-11 h-11 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
                             <i class="fa-solid fa-award text-xl"></i>
@@ -349,7 +349,7 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- TAMPILAN 1: MODE GURU MATA PELAJARAN                                  -->
+    <!-- TAMPILAN 1: MODE GURU MATA PELAJARAN (1 MAPEL = 1 KELAS TERTENTU)     -->
     <!-- ===================================================================== -->
     <div id="mapelModeContainer" class="hidden flex-1 flex-col">
         <div id="subjectTabsBar" class="bg-slate-900 text-white border-b border-slate-800">
@@ -358,7 +358,7 @@
                 <div class="flex items-center gap-2 shrink-0">
                     <button type="button" onclick="openNewSubjectModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-primary-600 hover:bg-primary-500 text-white rounded-xl transition">
                         <i class="fa-solid fa-plus"></i>
-                        <span>Tambah Mapel</span>
+                        <span>Tambah Mapel-Kelas</span>
                     </button>
                     <button type="button" id="btnDeleteSubject" onclick="deleteCurrentSubject()" class="p-1.5 text-xs text-rose-300 hover:text-white hover:bg-rose-600/30 rounded-xl transition" title="Hapus Mata Pelajaran Aktif">
                         <i class="fa-solid fa-trash-can"></i>
@@ -377,13 +377,13 @@
                         <div class="text-xs font-bold text-slate-900 truncate">
                             Dashboard Guru Mapel: <span id="activeSubjectTeacherBadge" class="text-primary-700">-</span>
                         </div>
-                        <p class="text-[11px] text-slate-500 truncate">Kelola daftar siswa, input nilai bertahap, dan susun deskripsi capaian TP khusus mata pelajaran aktif.</p>
+                        <p class="text-[11px] text-slate-500 truncate">Data siswa di bawah ini berlaku <b>khusus untuk mapel & kelas aktif ini</b> (tidak tercampur ke kelas lain).</p>
                     </div>
                 </div>
                 <div class="flex flex-wrap items-center gap-2 no-print shrink-0">
                     <button type="button" onclick="openQuickStudentImportModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-primary-600 hover:bg-primary-700 rounded-xl shadow-2xs transition">
                         <i class="fa-solid fa-user-plus"></i>
-                        <span>Import Siswa ke Mapel Ini</span>
+                        <span>Import Siswa ke Mapel & Kelas Ini</span>
                     </button>
                     <button type="button" onclick="openImportModal()" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-primary-700 bg-primary-50 hover:bg-primary-100 border border-primary-200 rounded-xl transition">
                         <i class="fa-solid fa-file-import"></i>
@@ -403,7 +403,7 @@
                         <i class="fa-solid fa-users text-primary-500"></i>
                     </div>
                     <div id="statTotalStudents" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
-                    <div class="text-[11px] text-slate-400 mt-0.5">Terdaftar di mapel ini</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">Terdaftar di mapel-kelas ini</div>
                 </div>
                 <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs">
                     <div class="flex items-center justify-between text-xs font-medium text-slate-500">
@@ -459,7 +459,7 @@
                     <div class="px-5 py-3.5 bg-slate-50/80 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
                         <div class="flex items-center gap-2">
                             <i class="fa-solid fa-sliders text-primary-600"></i>
-                            <h2 class="font-semibold text-slate-800 text-sm">Pengaturan Mata Pelajaran & Bobot Nilai</h2>
+                            <h2 class="font-semibold text-slate-800 text-sm">Pengaturan Mata Pelajaran & Kelas Spesifik</h2>
                         </div>
                         <span id="weightStatusBadge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700">
                             <i class="fa-solid fa-check-circle"></i> Total Bobot: 100%
@@ -482,8 +482,8 @@
                                 </select>
                             </div>
                             <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">Kelas / Fase</label>
-                                <input type="text" id="classNameInput" oninput="handleSettingsChange()"
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Kelas / Rombel *</label>
+                                <input type="text" id="classNameInput" oninput="handleSettingsChange()" placeholder="Misal: X-A"
                                     class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:bg-white">
                             </div>
                             <div>
@@ -627,7 +627,7 @@
                     <div class="flex items-center justify-between gap-2 pt-2 flex-wrap">
                         <label class="flex items-center gap-2 text-xs font-medium text-slate-600 cursor-pointer">
                             <input type="checkbox" id="syncStudentAllMapelCheckbox" checked class="rounded text-primary-600 focus:ring-primary-500">
-                            <span>Sinkronkan nama & NISN siswa ini ke seluruh mata pelajaran</span>
+                            <span>Sinkronkan nama & NISN siswa ini ke mapel lain <b>yang satu kelas</b> (<b id="syncSameClassHint">-</b>)</span>
                         </label>
                         <div class="flex items-center gap-2">
                             <button type="button" id="cancelEditBtn" onclick="cancelEdit()" class="hidden px-4 py-2 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition">
@@ -649,9 +649,9 @@
                         <p class="text-xs text-slate-500 mt-0.5">Nilai akhir otomatis dibulatkan ke bilangan bulat sesuai standar aplikasi e-Rapor.</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2 no-print">
-                        <button type="button" onclick="syncAllStudentsAcrossSubjects()" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded-xl transition">
+                        <button type="button" onclick="syncStudentsWithinSameClass()" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded-xl transition" title="Sinkronkan daftar siswa dengan mapel lain di kelas yang sama">
                             <i class="fa-solid fa-arrows-rotate"></i>
-                            <span>Sinkron Siswa Lintas Mapel</span>
+                            <span>Sinkron Siswa Sekelas</span>
                         </button>
                         <button type="button" onclick="autoAssignTpForAllStudents()" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-xl transition">
                             <i class="fa-solid fa-wand-magic-sparkles"></i>
@@ -696,7 +696,7 @@
                         <i class="fa-solid fa-folder-open text-xl"></i>
                     </div>
                     <h3 class="text-sm font-semibold text-slate-700">Belum ada data nilai siswa</h3>
-                    <p class="text-xs text-slate-500 mt-1">Tambahkan data siswa melalui formulir di atas atau gunakan tombol Import Siswa / Nilai.</p>
+                    <p class="text-xs text-slate-500 mt-1">Tambahkan data siswa melalui formulir di atas atau gunakan tombol Import Siswa ke Mapel & Kelas Ini.</p>
                 </div>
             </section>
 
@@ -734,7 +734,7 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- TAMPILAN 2: MODE WALI KELAS                                           -->
+    <!-- TAMPILAN 2: MODE WALI KELAS (KELAS BINAAN & SISWA MANDIRI)            -->
     <!-- ===================================================================== -->
     <div id="waliModeContainer" class="hidden flex-1 flex-col">
         <div id="waliTopBar" class="bg-indigo-950 text-white border-b border-indigo-900">
@@ -743,7 +743,7 @@
                     <div class="flex items-center gap-1.5 bg-indigo-900/80 px-3 py-1.5 rounded-xl border border-indigo-800">
                         <i class="fa-solid fa-chalkboard-user text-amber-400"></i>
                         <span class="text-indigo-200">Kelas Binaan:</span>
-                        <input type="text" id="waliClassNameInput" oninput="saveWaliMeta()" placeholder="X-A / Fase E"
+                        <input type="text" id="waliClassNameInput" oninput="saveWaliMeta()" placeholder="X-A"
                             class="bg-transparent font-bold text-white w-28 focus:outline-none border-b border-indigo-600 focus:border-amber-400">
                     </div>
                     <div class="flex items-center gap-1.5 bg-indigo-900/80 px-3 py-1.5 rounded-xl border border-indigo-800">
@@ -769,7 +769,7 @@
                 <div class="flex flex-wrap items-center gap-2">
                     <button onclick="openQuickStudentImportModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-white hover:bg-indigo-50 text-indigo-950 rounded-xl transition">
                         <i class="fa-solid fa-user-plus text-indigo-600"></i>
-                        <span>Import Siswa Kelas</span>
+                        <span>Import Siswa Kelas Binaan</span>
                     </button>
                     <button onclick="openStaffProfilesModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-indigo-800 hover:bg-indigo-700 text-white border border-indigo-600 rounded-xl transition">
                         <i class="fa-solid fa-id-badge text-amber-300"></i>
@@ -796,6 +796,18 @@
         </div>
 
         <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 flex-1">
+            <!-- Info Sinkronisasi Kelas Binaan -->
+            <div class="p-3.5 rounded-2xl bg-indigo-50/80 border border-indigo-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-indigo-950">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-circle-info text-indigo-600"></i>
+                    <span id="waliClassInfoBanner">Leger menampilkan siswa kelas binaan beserta seluruh mata pelajaran pada kelas ini.</span>
+                </div>
+                <button type="button" onclick="openAddWaliStudentModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shrink-0 transition">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <span>Tambah Siswa Kelas Binaan</span>
+                </button>
+            </div>
+
             <div id="waliTopThreeContainer" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
 
             <section class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
@@ -803,7 +815,7 @@
                     <div>
                         <h2 class="font-semibold text-slate-800 text-sm sm:text-base flex items-center gap-2">
                             <i class="fa-solid fa-ranking-star text-amber-500"></i>
-                            <span>Tabel 1: Leger Nilai Mata Pelajaran & Peringkat Kelas</span>
+                            <span>Tabel 1: Leger Nilai Mata Pelajaran Kelas Binaan & Peringkat Kelas</span>
                         </h2>
                         <p class="text-xs text-slate-500 mt-0.5">Urutan peringkat: <b>1) Rata-rata</b> → <b>2) Kehadiran (S+I+A terkecil)</b> → <b>3) Nilai Mapel Produktif</b>.</p>
                     </div>
@@ -835,8 +847,8 @@
                     <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
                         <i class="fa-solid fa-ranking-star text-xl"></i>
                     </div>
-                    <h3 class="text-sm font-semibold text-slate-700">Belum ada data nilai siswa di kelas binaan</h3>
-                    <p class="text-xs text-slate-500 mt-1">Input nilai pada tab Guru Mapel atau gunakan tombol <b>Import Siswa</b> / <b>Import Leger Nilai Mapel</b> di atas.</p>
+                    <h3 class="text-sm font-semibold text-slate-700">Belum ada data siswa di kelas binaan ini</h3>
+                    <p class="text-xs text-slate-500 mt-1">Tambahkan siswa kelas binaan atau gunakan tombol <b>Import Siswa Kelas Binaan</b> / <b>Import Leger Nilai Mapel</b>.</p>
                 </div>
             </section>
 
@@ -887,7 +899,7 @@
                         <i class="fa-solid fa-user-shield text-indigo-600"></i>
                         <span>Panel CRUD Admin (Disesuaikan)</span>
                     </h3>
-                    <p class="text-xs text-slate-500 mt-0.5">Kelola Mata Pelajaran & Kelas, Master Siswa Lintas Mapel, serta Profil Guru & Wali Kelas.</p>
+                    <p class="text-xs text-slate-500 mt-0.5">Kelola Mata Pelajaran Per Kelas, Siswa Per Kelas, serta Profil Guru & Wali Kelas.</p>
                 </div>
                 <button type="button" onclick="closeModal('adminCrudModal')" class="text-slate-400 hover:text-slate-600">
                     <i class="fa-solid fa-xmark"></i>
@@ -899,7 +911,7 @@
                     <i class="fa-solid fa-book-open mr-1"></i>Mapel & Kelas
                 </button>
                 <button type="button" id="adminCrudTabStudents" onclick="switchAdminCrudTab('students')" class="py-2 px-3 rounded-lg text-slate-600 hover:text-slate-900 transition">
-                    <i class="fa-solid fa-users mr-1"></i>Master Siswa
+                    <i class="fa-solid fa-users mr-1"></i>Siswa Per Kelas
                 </button>
                 <button type="button" id="adminCrudTabStaff" onclick="switchAdminCrudTab('staff')" class="py-2 px-3 rounded-lg text-slate-600 hover:text-slate-900 transition">
                     <i class="fa-solid fa-id-badge mr-1"></i>Guru & Wali Kelas
@@ -909,7 +921,7 @@
             <div id="adminCrudPanelSubjects" class="space-y-4">
                 <form onsubmit="saveAdminSubjectCrud(event)" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
                     <div class="flex items-center justify-between">
-                        <span id="adminSubjectFormTitle" class="text-xs font-bold text-slate-800">Tambah Mata Pelajaran / Kelas</span>
+                        <span id="adminSubjectFormTitle" class="text-xs font-bold text-slate-800">Tambah Mata Pelajaran (1 Mapel = 1 Kelas)</span>
                         <button type="button" id="adminSubjectCancelEditBtn" onclick="resetAdminSubjectForm()" class="hidden text-[11px] font-semibold text-slate-500 hover:text-slate-800">
                             Batal Edit
                         </button>
@@ -937,13 +949,13 @@
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div class="flex items-center gap-3">
                             <div class="w-44">
-                                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Kelas / Fase</label>
-                                <input type="text" id="adminSubjectClassInput" placeholder="X-A / Fase E"
+                                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Kelas / Rombel *</label>
+                                <input type="text" id="adminSubjectClassInput" required placeholder="Misal: X-A"
                                     class="w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
                             </div>
                             <label id="adminSubjectCopyStudentsWrap" class="flex items-center gap-1.5 text-xs text-slate-600 pt-4 cursor-pointer">
                                 <input type="checkbox" id="adminSubjectCopyStudentsCheckbox" checked class="rounded text-indigo-600">
-                                <span>Salin siswa dari mapel aktif</span>
+                                <span>Salin siswa jika kelasnya sama</span>
                             </label>
                         </div>
                         <button type="submit" id="adminSubjectSubmitBtn" class="px-4 py-2 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl transition">
@@ -957,13 +969,18 @@
             <div id="adminCrudPanelStudents" class="hidden space-y-4">
                 <form onsubmit="saveAdminStudentCrud(event)" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
                     <div class="flex items-center justify-between">
-                        <span id="adminStudentFormTitle" class="text-xs font-bold text-slate-800">Tambah Siswa ke Seluruh Mata Pelajaran</span>
+                        <span id="adminStudentFormTitle" class="text-xs font-bold text-slate-800">Tambah Siswa ke Kelas Tertentu</span>
                         <button type="button" id="adminStudentCancelEditBtn" onclick="resetAdminStudentForm()" class="hidden text-[11px] font-semibold text-slate-500 hover:text-slate-800">
                             Batal Edit
                         </button>
                     </div>
                     <input type="hidden" id="adminStudentOriginalKey">
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Kelas Target *</label>
+                            <input type="text" id="adminStudentTargetClassInput" required placeholder="Misal: X-A"
+                                class="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
                         <div>
                             <label class="block text-[11px] font-semibold text-slate-600 mb-1">NIS / NISN</label>
                             <input type="text" id="adminStudentNisInput" placeholder="0084512999"
@@ -1010,8 +1027,8 @@
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         <div>
-                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Kelas Binaan / Ampuan</label>
-                            <input type="text" id="adminStaffClassInput" placeholder="X-A / Fase E"
+                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Kelas Binaan Wali Kelas</label>
+                            <input type="text" id="adminStaffClassInput" placeholder="X-A"
                                 class="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
                         </div>
                         <div>
@@ -1061,7 +1078,7 @@
                         <i class="fa-solid fa-user-shield"></i>
                     </div>
                     <div class="text-xs font-extrabold text-slate-900">1. Admin</div>
-                    <p class="text-[11px] text-slate-500 leading-snug">Kelola akun Guru & Wali Kelas, mapel, semester, database & backup.</p>
+                    <p class="text-[11px] text-slate-500 leading-snug">Kelola akun Guru & Wali Kelas, mapel per kelas, semester, database & backup.</p>
                 </button>
 
                 <button type="button" id="authCard_guru" onclick="selectAuthRole('guru')" class="p-4 rounded-2xl border border-slate-200 hover:border-emerald-300 bg-white text-left transition space-y-1.5">
@@ -1077,13 +1094,43 @@
                         <i class="fa-solid fa-ranking-star"></i>
                     </div>
                     <div class="text-xs font-extrabold text-slate-900">3. Wali Kelas</div>
-                    <p class="text-[11px] text-slate-500 leading-snug">Kelola leger & ranking, kehadiran S/I/A, ekskul, catatan wali & cetak rapor.</p>
+                    <p class="text-[11px] text-slate-500 leading-snug">Kelola leger kelas binaan & ranking, kehadiran S/I/A, ekskul, catatan wali & rapor.</p>
                 </button>
             </div>
 
             <div class="flex justify-end pt-2 border-t border-slate-100">
                 <button type="button" onclick="closeModal('authModal')" class="px-4 py-2 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl">Tutup</button>
             </div>
+        </div>
+    </div>
+
+    <!-- Modal Tambah Siswa Khusus Kelas Binaan Wali Kelas -->
+    <div id="addWaliStudentModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 class="text-base font-bold text-slate-900">Tambah Siswa ke Kelas Binaan (<span id="addWaliStudentClassTitle">-</span>)</h3>
+                <button onclick="closeModal('addWaliStudentModal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="submitAddWaliStudent(event)" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">NIS / NISN</label>
+                    <input type="text" id="waliNewStudentNis" placeholder="0084512999"
+                        class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Lengkap Siswa *</label>
+                    <input type="text" id="waliNewStudentName" required placeholder="Nama Lengkap Siswa"
+                        class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+                <label class="flex items-center gap-2 text-xs text-slate-600 cursor-pointer">
+                    <input type="checkbox" id="waliNewStudentSyncMapel" checked class="rounded text-indigo-600">
+                    <span>Sekaligus daftarkan ke mata pelajaran yang memakai kelas binaan ini</span>
+                </label>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('addWaliStudentModal')" class="px-4 py-2 text-xs font-semibold text-slate-600 bg-slate-100 rounded-xl">Batal</button>
+                    <button type="submit" class="px-5 py-2 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl">Simpan Siswa</button>
+                </div>
+            </form>
         </div>
     </div>
 
@@ -1097,7 +1144,7 @@
                 </h3>
                 <button onclick="closeModal('staffProfilesModal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
             </div>
-            <p class="text-xs text-slate-500">Tambahkan atau pilih profil guru mata pelajaran maupun wali kelas lain yang menggunakan aplikasi pada perangkat/database ini.</p>
+            <p class="text-xs text-slate-500">Tambahkan atau pilih profil guru mata pelajaran maupun wali kelas (termasuk guru yang sekaligus menjadi wali kelas dan mengajar).</p>
 
             <div id="staffProfilesList" class="space-y-2 max-h-48 overflow-y-auto pr-1"></div>
 
@@ -1113,7 +1160,7 @@
                     </select>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <input type="text" id="newStaffClassInput" placeholder="Kelas Binaan / Ampuan (misal: X-B)"
+                    <input type="text" id="newStaffClassInput" placeholder="Kelas Binaan Wali Kelas (misal: X-B)"
                         class="px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
                     <input type="text" id="newStaffSchoolInput" placeholder="Nama Sekolah"
                         class="px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
@@ -1148,7 +1195,7 @@
                     class="w-full p-3 text-xs font-mono bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500"></textarea>
                 <label id="quickStudentSyncLabel" class="flex items-center gap-2 text-xs text-slate-600 cursor-pointer">
                     <input type="checkbox" id="quickStudentSyncAllCheckbox" checked class="rounded text-primary-600">
-                    <span>Sekaligus daftarkan siswa ke seluruh mata pelajaran & leger wali kelas</span>
+                    <span id="quickStudentSyncText">Sekaligus daftarkan siswa ke mapel lain di kelas yang sama</span>
                 </label>
             </div>
             <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
@@ -1160,25 +1207,30 @@
         </div>
     </div>
 
-    <!-- Modal Tambah Mata Pelajaran Baru -->
+    <!-- Modal Tambah Mata Pelajaran Baru (1 Mapel = 1 Kelas Spesifik) -->
     <div id="newSubjectModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
         <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-4">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                <h3 class="text-base font-bold text-slate-900">Tambah Mata Pelajaran / Kelas Baru</h3>
+                <h3 class="text-base font-bold text-slate-900">Tambah Mapel untuk 1 Kelas Spesifik</h3>
                 <button onclick="closeModal('newSubjectModal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="space-y-3">
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Mata Pelajaran *</label>
-                    <input type="text" id="modalSubjectName" placeholder="Contoh: Informatika / Fisika X-B"
+                    <input type="text" id="modalSubjectName" placeholder="Contoh: Informatika / Matematika"
                         class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500">
                 </div>
-                <div class="grid grid-cols-2 gap-3">
+                <div class="grid grid-cols-3 gap-2.5">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Kategori Mapel</label>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Kelas / Rombel *</label>
+                        <input type="text" id="modalSubjectClass" placeholder="Misal: X-B"
+                            class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Kategori</label>
                         <select id="modalSubjectCategory" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500">
-                            <option value="umum">Mapel Umum</option>
-                            <option value="produktif">Produktif / Kejuruan</option>
+                            <option value="umum">Umum</option>
+                            <option value="produktif">Produktif</option>
                         </select>
                     </div>
                     <div>
@@ -1189,12 +1241,12 @@
                 </div>
                 <label class="flex items-center gap-2 text-xs text-slate-600 pt-1 cursor-pointer">
                     <input type="checkbox" id="modalCopyStudents" checked class="rounded text-primary-600">
-                    <span>Salin daftar nama & NISN siswa dari mata pelajaran aktif saat ini</span>
+                    <span>Otomatis salin daftar siswa <b>jika kelas tersebut sudah ada</b> di mapel/wali kelas (jika kelas baru, mulai kosong)</span>
                 </label>
             </div>
             <div class="flex justify-end gap-2 pt-2">
                 <button onclick="closeModal('newSubjectModal')" class="px-4 py-2 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl">Batal</button>
-                <button onclick="createNewSubject()" class="px-5 py-2 text-xs font-semibold text-white bg-primary-600 hover:bg-primary-700 rounded-xl">Buat Mapel</button>
+                <button onclick="createNewSubject()" class="px-5 py-2 text-xs font-semibold text-white bg-primary-600 hover:bg-primary-700 rounded-xl">Buat Mapel-Kelas</button>
             </div>
         </div>
     </div>
@@ -1216,7 +1268,7 @@
                         <i class="fa-solid fa-book-open text-primary-600"></i>
                         <span>Kegunaan Guru Mata Pelajaran</span>
                     </div>
-                    <p class="text-[11px] text-slate-600">Ekspor khusus untuk mata pelajaran aktif (<b id="exportActiveMapelLabel">-</b>):</p>
+                    <p class="text-[11px] text-slate-600">Ekspor khusus untuk mapel & kelas aktif (<b id="exportActiveMapelLabel">-</b>):</p>
                     <div class="space-y-2 pt-1">
                         <button type="button" onclick="exportMapelCSV(); closeModal('exportHubModal');" class="w-full text-left p-2.5 rounded-xl bg-white hover:bg-primary-100/70 border border-primary-200/80 transition flex items-start gap-2.5">
                             <i class="fa-solid fa-table-columns text-emerald-600 mt-0.5"></i>
@@ -1260,7 +1312,7 @@
                             <i class="fa-solid fa-trophy text-amber-600 mt-0.5"></i>
                             <div>
                                 <div class="text-xs font-bold text-slate-900">1. Leger Lengkap, Peringkat & Catatan (.CSV)</div>
-                                <div class="text-[10px] text-slate-500">Seluruh mapel, S/I/A, ekskul, ranking & catatan wali.</div>
+                                <div class="text-[10px] text-slate-500">Seluruh mapel di kelas binaan, S/I/A, ekskul & catatan wali.</div>
                             </div>
                         </button>
                         <button type="button" onclick="exportWaliAttendanceCSV(); closeModal('exportHubModal');" class="w-full text-left p-2.5 rounded-xl bg-white hover:bg-amber-100/70 border border-amber-200 transition flex items-start gap-2.5">
@@ -1308,11 +1360,10 @@
                 <div class="p-3 rounded-xl bg-purple-50 border border-purple-200 text-xs text-purple-950 space-y-1">
                     <p class="font-bold">Format Kolom (Tempel dari Excel / CSV):</p>
                     <p class="font-mono text-[11px]">NISN ; Nama Siswa ; Nama Ekskul ; Predikat (A/B/C) ; Keputusan</p>
-                    <p class="text-[11px] text-purple-800">Contoh Keputusan: <code>Naik Kelas</code>, <code>Lanjut Semester</code>, <code>Lulus</code>, atau <code>Tinggal Kelas</code>.</p>
                 </div>
                 <input type="file" accept=".csv,.txt" onchange="handleWaliEkskulFileUpload(event)"
                     class="text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-purple-100 file:text-purple-800 hover:file:bg-purple-200">
-                <textarea id="waliEkskulTextarea" rows="6" placeholder="0084512901;Aisyah Putri Ramadhani;Pramuka & KIR;A;Naik Kelas&#10;0084512902;Bima Sakti Nugroho;Futsal;B;Naik Kelas"
+                <textarea id="waliEkskulTextarea" rows="6" placeholder="0084512901;Aisyah Putri Ramadhani;Pramuka & KIR;A;Naik Kelas"
                     class="w-full p-3 text-xs font-mono bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:bg-white"></textarea>
             </div>
             <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
@@ -1383,18 +1434,18 @@
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                 <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
                     <i class="fa-solid fa-file-import text-amber-600"></i>
-                    <span>Import Leger Nilai Multi-Mapel (Wali Kelas)</span>
+                    <span>Import Leger Nilai Multi-Mapel (Kelas Binaan)</span>
                 </h3>
                 <button onclick="closeModal('waliImportModal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="space-y-3">
                 <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950 space-y-1">
-                    <p class="font-bold">Baris pertama wajib berisi judul kolom mata pelajaran:</p>
+                    <p class="font-bold">Baris pertama wajib berisi judul kolom mata pelajaran untuk kelas binaan:</p>
                     <p class="font-mono text-[11px]">NISN ; Nama Siswa ; Matematika ; Bahasa Indonesia ; Produktif</p>
                 </div>
                 <input type="file" accept=".csv,.txt" onchange="handleWaliLegerFileUpload(event)"
                     class="text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-amber-100 file:text-amber-800 hover:file:bg-amber-200">
-                <textarea id="waliLegerTextarea" rows="7" placeholder="NISN;Nama Siswa;Matematika;Bahasa Indonesia;Produktif&#10;0084512901;Aisyah Putri Ramadhani;92;91;94&#10;0084512902;Bima Sakti Nugroho;81;85;83"
+                <textarea id="waliLegerTextarea" rows="7" placeholder="NISN;Nama Siswa;Matematika;Bahasa Indonesia;Produktif&#10;0084512901;Aisyah Putri Ramadhani;92;91;94"
                     class="w-full p-3 text-xs font-mono bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white"></textarea>
             </div>
             <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
@@ -1418,7 +1469,7 @@
                 <p class="text-xs text-slate-600">Format: <code>NISN ; Nama Siswa ; Sakit ; Izin ; Alpha</code> (atau <code>Nama Siswa ; Sakit ; Izin ; Alpha</code>)</p>
                 <input type="file" accept=".csv,.txt" onchange="handleWaliAttendanceFileUpload(event)"
                     class="text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-teal-100 file:text-teal-800">
-                <textarea id="waliAttendanceTextarea" rows="6" placeholder="0084512901;Aisyah Putri Ramadhani;0;1;0&#10;0084512902;Bima Sakti Nugroho;1;0;0"
+                <textarea id="waliAttendanceTextarea" rows="6" placeholder="0084512901;Aisyah Putri Ramadhani;0;1;0"
                     class="w-full p-3 text-xs font-mono bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500"></textarea>
             </div>
             <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
@@ -1485,7 +1536,7 @@
 
                 <div class="p-3.5 rounded-xl bg-primary-50/70 border border-primary-100 space-y-2">
                     <p class="text-xs font-bold text-primary-950">2. Cadangkan Seluruh Database (.JSON)</p>
-                    <p class="text-[11px] text-primary-800">Unduh seluruh arsip semester, mata pelajaran, riwayat tanggal nilai, kehadiran, dan catatan wali kelas ke satu file cadangan.</p>
+                    <p class="text-[11px] text-primary-800">Unduh seluruh arsip semester, mata pelajaran per kelas, riwayat tanggal nilai, kehadiran, dan catatan wali kelas ke satu file cadangan.</p>
                     <button type="button" onclick="exportFullBackupJSON()" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-primary-600 hover:bg-primary-700 rounded-xl transition">
                         <i class="fa-solid fa-download"></i>
                         <span>Unduh File Backup (.JSON)</span>
@@ -1708,7 +1759,7 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
             </div>
             <div class="p-3.5 rounded-xl bg-primary-50/70 border border-primary-100 space-y-2.5">
                 <p class="text-xs font-bold text-primary-950">Buat Periode / Semester Baru</p>
-                <p class="text-[11px] text-primary-800">Simpan hasil semester ini di arsip, lalu mulai periode baru dengan menyalin struktur mapel, TP, dan daftar siswa.</p>
+                <p class="text-[11px] text-primary-800">Simpan hasil semester ini di arsip, lalu mulai periode baru dengan menyalin struktur mapel per kelas, TP, dan daftar siswa.</p>
                 <div class="flex flex-col sm:flex-row gap-2">
                     <input type="text" id="newPeriodLabelInput" placeholder="Misal: Genap 2026/2027"
                         class="flex-1 px-3 py-2 text-xs bg-white border border-primary-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500">
@@ -1809,7 +1860,7 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        const LOCAL_STORAGE_KEY = 'erapor_periods_store_v1';
+        const LOCAL_STORAGE_KEY = 'erapor_periods_store_v2';
         const CUSTOM_FIREBASE_KEY = 'erapor_custom_firebase_cfg';
         const CUSTOM_SUPABASE_KEY = 'erapor_custom_supabase_cfg';
 
@@ -1845,19 +1896,20 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
         let appState = {
             authRole: 'admin',
             mode: 'home',
-            activeSubjectId: 'subj_mat',
+            activeSubjectId: 'subj_mat_xa',
             staffProfiles: [
-                { id: 'prof_1', name: 'Dra. Siti Aminah, M.Pd.', role: 'Guru Mapel & Wali Kelas', className: 'X-A / Fase E', schoolName: 'SMA / SMK Negeri Nusantara' },
-                { id: 'prof_2', name: 'Budi Santoso, S.Pd.', role: 'Guru Mapel', className: 'X-B / Fase E', schoolName: 'SMA / SMK Negeri Nusantara' }
+                { id: 'prof_1', name: 'Dra. Siti Aminah, M.Pd.', role: 'Guru Mapel & Wali Kelas', className: 'X-A', schoolName: 'SMA / SMK Negeri Nusantara' },
+                { id: 'prof_2', name: 'Budi Santoso, S.Pd.', role: 'Guru Mapel', className: 'X-B', schoolName: 'SMA / SMK Negeri Nusantara' }
             ],
             activeStaffId: 'prof_1',
             waliMeta: {
                 schoolName: 'SMA / SMK Negeri Nusantara',
-                className: 'X-A / Fase E',
+                className: 'X-A',
                 teacherName: 'Dra. Siti Aminah, M.Pd.',
                 headmasterName: 'Drs. H. Ahmad Fauzi, M.M.',
                 semester: 'Ganjil 2026/2027'
             },
+            waliStudents: [],
             waliAttendance: {},
             waliEkskul: {},
             waliStatus: {},
@@ -1873,6 +1925,16 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
         let editingId = null;
         let editingTpStudentId = null;
         let activeScoreLogContext = { studentId: null, type: 'formatif' };
+
+        function normalizeClassKey(cls) {
+            return String(cls || '').trim().toLowerCase().replace(/\s+/g, ' ');
+        }
+
+        function isSameClass(c1, c2) {
+            const k1 = normalizeClassKey(c1);
+            const k2 = normalizeClassKey(c2);
+            return k1 !== '' && k1 === k2;
+        }
 
         function escapeHtml(str) {
             return String(str ?? '')
@@ -2007,7 +2069,7 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
             subj.settings = subj.settings || {
                 subject: 'Mata Pelajaran',
                 category: 'umum',
-                className: appState.waliMeta?.className || '',
+                className: 'X-A',
                 kktp: 75,
                 proportionalMidterm: false,
                 weights: { formatif: 25, tugas: 25, uts: 25, uas: 25 }
@@ -2018,6 +2080,33 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
             return subj;
         }
 
+        function getRosterForClass(targetClassName) {
+            const map = new Map();
+            const addToRoster = (nis, name) => {
+                if (!name) return;
+                const key = getStudentKey(nis, name);
+                if (!map.has(key)) {
+                    map.set(key, { key, nis: nis || '-', name });
+                } else {
+                    const ex = map.get(key);
+                    if (nis && nis !== '-') ex.nis = nis;
+                    ex.name = name;
+                }
+            };
+
+            if (isSameClass(targetClassName, appState.waliMeta?.className)) {
+                (appState.waliStudents || []).forEach(st => addToRoster(st.nis, st.name));
+            }
+
+            (appState.subjects || []).forEach(subj => {
+                if (isSameClass(subj.settings?.className, targetClassName)) {
+                    (subj.students || []).forEach(st => addToRoster(st.nis, st.name));
+                }
+            });
+
+            return Array.from(map.values());
+        }
+
         function renderSubjectTabs() {
             const container = document.getElementById('subjectTabsContainer');
             if (!container) return;
@@ -2026,6 +2115,7 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
             container.innerHTML = (appState.subjects || []).map(s => {
                 const isActive = s.id === subj.id;
                 const count = (s.students || []).length;
+                const clsLabel = s.settings?.className ? ` • ${s.settings.className}` : '';
                 return `
                     <button type="button" onclick="selectSubject('${s.id}')"
                         class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-2 shrink-0 ${
@@ -2033,7 +2123,7 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
                                 ? 'bg-primary-600 text-white shadow-xs'
                                 : 'bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white'
                         }">
-                        <span>${escapeHtml(s.settings?.subject || 'Mapel')}</span>
+                        <span>${escapeHtml((s.settings?.subject || 'Mapel') + clsLabel)}</span>
                         <span class="px-1.5 py-0.2 rounded-full text-[10px] font-bold ${
                             isActive ? 'bg-white/20 text-white' : 'bg-slate-700 text-slate-300'
                         }">${count}</span>
@@ -2058,8 +2148,11 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
             const teacherBadge = document.getElementById('activeSubjectTeacherBadge');
             if (teacherBadge) {
                 const prof = (appState.staffProfiles || []).find(p => p.id === appState.activeStaffId);
-                teacherBadge.textContent = `${stg.subject} (${stg.className || '-'}) • ${prof?.name || appState.waliMeta?.teacherName || '-'}`;
+                teacherBadge.textContent = `${stg.subject} — Kelas ${stg.className || '-'} • ${prof?.name || appState.waliMeta?.teacherName || '-'}`;
             }
+
+            const syncHint = document.getElementById('syncSameClassHint');
+            if (syncHint) syncHint.textContent = stg.className || 'Belum diatur';
 
             const nameInp = document.getElementById('subjectNameInput');
             const catInp = document.getElementById('subjectCategoryInput');
@@ -2101,6 +2194,9 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
                 uas: Math.max(0, parseFloat(document.getElementById('weightUas')?.value) || 0)
             };
 
+            const syncHint = document.getElementById('syncSameClassHint');
+            if (syncHint) syncHint.textContent = subj.settings.className || 'Belum diatur';
+
             updateWeightBadge();
             renderSubjectTabs();
             renderTable();
@@ -2137,6 +2233,7 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
 
         function openNewSubjectModal() {
             document.getElementById('modalSubjectName').value = '';
+            document.getElementById('modalSubjectClass').value = getActiveSubject().settings?.className || '';
             document.getElementById('modalSubjectCategory').value = 'umum';
             document.getElementById('modalSubjectKktp').value = getActiveSubject().settings?.kktp ?? 75;
             document.getElementById('modalCopyStudents').checked = true;
@@ -2145,41 +2242,44 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
 
         function createNewSubject() {
             const name = document.getElementById('modalSubjectName').value.trim();
+            const targetClass = document.getElementById('modalSubjectClass').value.trim();
             if (!name) {
                 showToast('Masukkan nama mata pelajaran terlebih dahulu!', 'error');
+                return;
+            }
+            if (!targetClass) {
+                showToast('Masukkan kelas / rombel khusus untuk mapel ini!', 'error');
                 return;
             }
             const category = document.getElementById('modalSubjectCategory').value || 'umum';
             const kktp = Math.max(0, Math.min(100, parseFloat(document.getElementById('modalSubjectKktp').value) || 75));
             const copyStudents = Boolean(document.getElementById('modalCopyStudents').checked);
-            const currentSubj = getActiveSubject();
 
-            const copiedStudents = copyStudents
-                ? (currentSubj.students || []).map((st, i) => ({
-                    id: 'st_cp_' + Date.now() + '_' + i,
-                    nis: st.nis || '-',
-                    name: st.name,
-                    formatifRaw: '',
-                    tugasRaw: '',
-                    utsRaw: '',
-                    uasRaw: '',
-                    formatifLogs: [],
-                    tugasLogs: [],
-                    utsLogs: [],
-                    uasLogs: [],
-                    uts: 0,
-                    uas: 0,
-                    masteredTpIds: [],
-                    needsHelpTpIds: []
-                }))
-                : [];
+            const sameClassRoster = copyStudents ? getRosterForClass(targetClass) : [];
+            const copiedStudents = sameClassRoster.map((st, i) => ({
+                id: 'st_cp_' + Date.now() + '_' + i,
+                nis: st.nis || '-',
+                name: st.name,
+                formatifRaw: '',
+                tugasRaw: '',
+                utsRaw: '',
+                uasRaw: '',
+                formatifLogs: [],
+                tugasLogs: [],
+                utsLogs: [],
+                uasLogs: [],
+                uts: 0,
+                uas: 0,
+                masteredTpIds: [],
+                needsHelpTpIds: []
+            }));
 
             const newSubj = {
                 id: 'subj_' + Date.now(),
                 settings: {
                     subject: name,
                     category,
-                    className: currentSubj.settings?.className || appState.waliMeta?.className || '',
+                    className: targetClass,
                     kktp,
                     proportionalMidterm: false,
                     weights: { formatif: 25, tugas: 25, uts: 25, uas: 25 }
@@ -2193,7 +2293,11 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
             closeModal('newSubjectModal');
             switchMode('mapel', false);
             saveToLocalStorage();
-            showToast(`Mata pelajaran "${name}" ditambahkan!`);
+            showToast(
+                copiedStudents.length > 0
+                    ? `Mapel "${name}" (Kelas ${targetClass}) dibuat dengan ${copiedStudents.length} siswa sekelas!`
+                    : `Mapel "${name}" (Kelas ${targetClass}) dibuat (daftar siswa baru siap diisi)!`
+            );
         }
 
         function deleteCurrentSubject() {
@@ -2455,13 +2559,16 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
                     masteredTpIds,
                     needsHelpTpIds
                 });
-                showToast(`Siswa "${name}" ditambahkan ke ${subj.settings.subject}.`);
+                showToast(`Siswa "${name}" ditambahkan ke ${subj.settings.subject} (${subj.settings.className || '-'}).`);
             }
 
-            const syncAll = Boolean(document.getElementById('syncStudentAllMapelCheckbox')?.checked);
-            if (syncAll) {
+            const syncSameClass = Boolean(document.getElementById('syncStudentAllMapelCheckbox')?.checked);
+            const activeClass = subj.settings?.className || '';
+            if (syncSameClass && activeClass) {
                 (appState.subjects || []).forEach((otherSubj, idx) => {
                     if (otherSubj.id === subj.id) return;
+                    if (!isSameClass(otherSubj.settings?.className, activeClass)) return;
+
                     otherSubj.students = otherSubj.students || [];
                     const existing = otherSubj.students.find(s =>
                         (nis !== '-' && s.nis.toLowerCase() === nis.toLowerCase()) ||
@@ -2490,12 +2597,31 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
                         });
                     }
                 });
+
+                if (isSameClass(appState.waliMeta?.className, activeClass)) {
+                    ensureStudentInWaliRoster(nis, name);
+                }
             }
 
             cancelEdit();
             renderSubjectTabs();
             renderTable();
             saveToLocalStorage();
+        }
+
+        function ensureStudentInWaliRoster(nis, name) {
+            appState.waliStudents = appState.waliStudents || [];
+            const exists = appState.waliStudents.some(st =>
+                (nis && nis !== '-' && (st.nis || '').toLowerCase() === nis.toLowerCase()) ||
+                st.name.toLowerCase() === name.toLowerCase()
+            );
+            if (!exists) {
+                appState.waliStudents.push({
+                    id: 'wst_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+                    nis: nis || '-',
+                    name
+                });
+            }
         }
 
         function editStudent(studentId) {
@@ -2541,7 +2667,7 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
             renderSubjectTabs();
             renderTable();
             saveToLocalStorage();
-            showToast('Data siswa dihapus.');
+            showToast('Data siswa dihapus dari mapel ini.');
         }
 
         function openQuickTpModal(studentId) {
@@ -2550,7 +2676,7 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
             if (!st) return;
 
             editingTpStudentId = studentId;
-            document.getElementById('quickTpStudentTitle').textContent = `${st.name} • ${subj.settings?.subject || ''}`;
+            document.getElementById('quickTpStudentTitle').textContent = `${st.name} • ${subj.settings?.subject || ''} (${subj.settings?.className || '-'})`;
 
             const tpList = subj.tpList || [];
             const mBox = document.getElementById('quickMasteredList');
@@ -2614,7 +2740,7 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
             };
 
             document.getElementById('scoreLogModalTitle').textContent = `Riwayat & Input ${labels[type] || type}`;
-            document.getElementById('scoreLogModalSubtitle').textContent = `${st.name} • ${subj.settings?.subject || ''}`;
+            document.getElementById('scoreLogModalSubtitle').textContent = `${st.name} • ${subj.settings?.subject || ''} (${subj.settings?.className || '-'})`;
             document.getElementById('logEntryDate').value = getTodayIsoDate();
             document.getElementById('logEntryScore').value = '';
             document.getElementById('logEntryLabel').value = '';
@@ -2791,7 +2917,9 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
             const prevScoreMap = new Map();
             if (prevPeriod?.data?.subjects) {
                 const pSubj = prevPeriod.data.subjects.find(s =>
-                    s.id === subj.id || (s.settings?.subject || '').toLowerCase() === (subj.settings?.subject || '').toLowerCase()
+                    s.id === subj.id ||
+                    ((s.settings?.subject || '').toLowerCase() === (subj.settings?.subject || '').toLowerCase() &&
+                     isSameClass(s.settings?.className, subj.settings?.className))
                 );
                 (pSubj?.students || []).forEach(pst => {
                     prevScoreMap.set(getStudentKey(pst.nis, pst.name), calculateStudentResult(pst, pSubj).finalScore);
@@ -2961,7 +3089,7 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
                     <div class="flex items-center justify-between gap-2 p-3 rounded-xl border ${isAct ? 'bg-primary-50/70 border-primary-300' : 'bg-slate-50 border-slate-200'} text-xs">
                         <div>
                             <div class="font-bold text-slate-900">${escapeHtml(p.label)} ${isAct ? '<span class="ml-1 px-1.5 py-0.5 text-[10px] rounded bg-primary-600 text-white">Aktif</span>' : ''}</div>
-                            <div class="text-[10px] text-slate-500">${(p.data?.subjects || []).length} Mata Pelajaran</div>
+                            <div class="text-[10px] text-slate-500">${(p.data?.subjects || []).length} Slot Mapel-Kelas</div>
                         </div>
                         <div class="flex items-center gap-1.5">
                             ${!isAct ? `<button type="button" onclick="switchPeriod('${p.id}'); renderPeriodList();" class="px-2.5 py-1 text-[11px] font-semibold text-primary-700 bg-white border border-primary-200 rounded-lg">Aktifkan</button>` : ''}
@@ -3330,19 +3458,25 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
             return {
                 authRole: 'admin',
                 mode: 'home',
-                activeSubjectId: 'subj_mat',
+                activeSubjectId: 'subj_mat_xa',
                 staffProfiles: [
-                    { id: 'prof_1', name: 'Dra. Siti Aminah, M.Pd.', role: 'Guru Mapel & Wali Kelas', className: 'X-A / Fase E', schoolName: 'SMA / SMK Negeri Nusantara' },
-                    { id: 'prof_2', name: 'Budi Santoso, S.Pd.', role: 'Guru Mapel', className: 'X-B / Fase E', schoolName: 'SMA / SMK Negeri Nusantara' }
+                    { id: 'prof_1', name: 'Dra. Siti Aminah, M.Pd.', role: 'Guru Mapel & Wali Kelas', className: 'X-A', schoolName: 'SMA / SMK Negeri Nusantara' },
+                    { id: 'prof_2', name: 'Budi Santoso, S.Pd.', role: 'Guru Mapel', className: 'X-B', schoolName: 'SMA / SMK Negeri Nusantara' }
                 ],
                 activeStaffId: 'prof_1',
                 waliMeta: {
                     schoolName: 'SMA / SMK Negeri Nusantara',
-                    className: 'X-A / Fase E',
+                    className: 'X-A',
                     teacherName: 'Dra. Siti Aminah, M.Pd.',
                     headmasterName: 'Drs. H. Ahmad Fauzi, M.M.',
                     semester: 'Ganjil 2026/2027'
                 },
+                waliStudents: [
+                    { id: 'wst_1', nis: '0084512901', name: 'Aisyah Putri Ramadhani' },
+                    { id: 'wst_2', nis: '0084512902', name: 'Bima Sakti Nugroho' },
+                    { id: 'wst_3', nis: '0084512903', name: 'Citra Kusuma Wardani' },
+                    { id: 'wst_4', nis: '0084512904', name: 'Daffa Pratama Putra' }
+                ],
                 waliAttendance: {
                     'nis:0084512901': { s: 0, i: 1, a: 0 },
                     'nis:0084512902': { s: 1, i: 0, a: 0 },
@@ -3369,11 +3503,11 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
                 ],
                 subjects: [
                     {
-                        id: 'subj_mat',
+                        id: 'subj_mat_xa',
                         settings: {
                             subject: 'Matematika',
                             category: 'umum',
-                            className: 'X-A / Fase E',
+                            className: 'X-A',
                             kktp: 75,
                             proportionalMidterm: false,
                             weights: { formatif: 25, tugas: 25, uts: 25, uas: 25 }
@@ -3461,11 +3595,11 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
                         ]
                     },
                     {
-                        id: 'subj_prod',
+                        id: 'subj_prod_xa',
                         settings: {
-                            subject: 'Pemrograman Perangkat Lunak (Produktif)',
+                            subject: 'Pemrograman Perangkat Lunak',
                             category: 'produktif',
-                            className: 'X-A / Fase E',
+                            className: 'X-A',
                             kktp: 75,
                             proportionalMidterm: false,
                             weights: { formatif: 25, tugas: 25, uts: 25, uas: 25 }
@@ -3479,6 +3613,24 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
                             { id: 'st_p2', nis: '0084512902', name: 'Bima Sakti Nugroho', formatifRaw: '82', tugasRaw: '85', utsRaw: '80', uasRaw: '84', formatifLogs: [], tugasLogs: [], utsLogs: [], uasLogs: [], uts: 80, uas: 84, masteredTpIds: ['tp_p1'], needsHelpTpIds: ['tp_p2'] },
                             { id: 'st_p3', nis: '0084512903', name: 'Citra Kusuma Wardani', formatifRaw: '89', tugasRaw: '90', utsRaw: '88', uasRaw: '91', formatifLogs: [], tugasLogs: [], utsLogs: [], uasLogs: [], uts: 88, uas: 91, masteredTpIds: ['tp_p1', 'tp_p2'], needsHelpTpIds: [] },
                             { id: 'st_p4', nis: '0084512904', name: 'Daffa Pratama Putra', formatifRaw: '74', tugasRaw: '76', utsRaw: '75', uasRaw: '77', formatifLogs: [], tugasLogs: [], utsLogs: [], uasLogs: [], uts: 75, uas: 77, masteredTpIds: ['tp_p1'], needsHelpTpIds: ['tp_p2'] }
+                        ]
+                    },
+                    {
+                        id: 'subj_mat_xb',
+                        settings: {
+                            subject: 'Matematika',
+                            category: 'umum',
+                            className: 'X-B',
+                            kktp: 75,
+                            proportionalMidterm: false,
+                            weights: { formatif: 25, tugas: 25, uts: 25, uas: 25 }
+                        },
+                        tpList: [
+                            { id: 'tp_xb1', text: 'menyelesaikan permasalahan berkaitan dengan eksponen dan logaritma' }
+                        ],
+                        students: [
+                            { id: 'st_xb1', nis: '0084521001', name: 'Eko Prasetyo Wibowo', formatifRaw: '84, 86', tugasRaw: '85', utsRaw: '84', uasRaw: '86', formatifLogs: [], tugasLogs: [], utsLogs: [], uasLogs: [], uts: 84, uas: 86, masteredTpIds: ['tp_xb1'], needsHelpTpIds: [] },
+                            { id: 'st_xb2', nis: '0084521002', name: 'Fitriani Nur Azizah', formatifRaw: '90, 92', tugasRaw: '91', utsRaw: '90', uasRaw: '92', formatifLogs: [], tugasLogs: [], utsLogs: [], uasLogs: [], uts: 90, uas: 92, masteredTpIds: ['tp_xb1'], needsHelpTpIds: [] }
                         ]
                     }
                 ]
@@ -3643,19 +3795,19 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
                     label: 'Admin',
                     pill: 'AUTH: ADMIN',
                     icon: 'fa-solid fa-user-shield text-indigo-600',
-                    desc: 'Akses penuh: kelola profil Guru & Wali Kelas, mata pelajaran, periode, database & backup.'
+                    desc: 'Akses penuh: kelola profil Guru & Wali Kelas, mata pelajaran per kelas, periode, database & backup.'
                 },
                 guru: {
                     label: 'Guru',
                     pill: 'AUTH: GURU',
                     icon: 'fa-solid fa-chalkboard-user text-emerald-600',
-                    desc: 'Fokus Guru Mapel: input nilai bertahap per tanggal, Bank TP & deskripsi e-Rapor, import siswa & lembar remedial.'
+                    desc: 'Fokus Guru Mapel: input nilai bertahap per tanggal (1 mapel = 1 kelas), Bank TP & deskripsi e-Rapor, import siswa & lembar remedial.'
                 },
                 wali: {
                     label: 'Wali Kelas',
                     pill: 'AUTH: WALI KELAS',
                     icon: 'fa-solid fa-ranking-star text-amber-600',
-                    desc: 'Fokus Wali Kelas: leger & peringkat kelas, kehadiran S/I/A, ekstrakurikuler, catatan wali & cetak rapor.'
+                    desc: 'Fokus Wali Kelas: kelola kelas binaan mandiri, leger & peringkat kelas, kehadiran S/I/A, ekskul, catatan wali & cetak rapor.'
                 }
             };
 
@@ -3756,7 +3908,7 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
                         <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center">
                             <p class="text-sm font-semibold text-slate-700">Tidak ada mata pelajaran yang cocok dengan pencarian.</p>
                             <button type="button" onclick="openNewSubjectModal()" class="mt-3 inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-primary-600 hover:bg-primary-700 rounded-xl">
-                                <i class="fa-solid fa-plus"></i><span>Tambah Mata Pelajaran Baru</span>
+                                <i class="fa-solid fa-plus"></i><span>Tambah Mapel & Kelas Baru</span>
                             </button>
                         </div>
                     `;
@@ -3779,7 +3931,7 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
                                         <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
                                             isProd ? 'bg-purple-100 text-purple-800 border border-purple-200' : 'bg-primary-50 text-primary-700 border border-primary-100'
                                         }">${isProd ? 'Produktif' : 'Mapel Umum'}</span>
-                                        <span class="text-[11px] font-semibold text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full">${escapeHtml(stg.className || 'Tanpa Kelas')}</span>
+                                        <span class="text-[11px] font-bold text-indigo-800 bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded-full">Kelas ${escapeHtml(stg.className || '-')}</span>
                                     </div>
                                     <div>
                                         <h4 class="text-base font-bold text-slate-900 leading-snug">${escapeHtml(stg.subject || 'Mata Pelajaran')}</h4>
@@ -3806,7 +3958,7 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
                                         <i class="fa-solid fa-pen-to-square"></i>
                                         <span>Kelola Nilai</span>
                                     </button>
-                                    <button type="button" onclick="openSubjectFromHome('${subj.id}', true)" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold text-primary-700 bg-primary-50 hover:bg-primary-100 border border-primary-200 rounded-xl transition" title="Import Nilai ke Mapel Ini">
+                                    <button type="button" onclick="openSubjectFromHome('${subj.id}', true)" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold text-primary-700 bg-primary-50 hover:bg-primary-100 border border-primary-200 rounded-xl transition" title="Import Nilai ke Mapel-Kelas Ini">
                                         <i class="fa-solid fa-file-import"></i>
                                     </button>
                                 </div>
@@ -3824,7 +3976,7 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
             const topBox = document.getElementById('homeTopStudentsPreview');
             if (topBox) {
                 if (leger.length === 0) {
-                    topBox.innerHTML = `<div class="col-span-full text-xs text-slate-400 italic py-2">Belum ada data leger kelas.</div>`;
+                    topBox.innerHTML = `<div class="col-span-full text-xs text-slate-400 italic py-2">Belum ada data leger kelas binaan.</div>`;
                 } else {
                     topBox.innerHTML = leger.slice(0, 3).map((item, i) => `
                         <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/75 flex items-center gap-2.5">
@@ -3876,7 +4028,7 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
                     <div class="flex items-center justify-between gap-2 p-3 rounded-xl border ${isActive ? 'bg-indigo-50/80 border-indigo-300' : 'bg-slate-50 border-slate-200'} text-xs">
                         <div class="min-w-0">
                             <div class="font-bold text-slate-900 truncate">${escapeHtml(p.name)} ${isActive ? '<span class="ml-1 px-1.5 py-0.5 text-[10px] rounded bg-indigo-600 text-white">Aktif</span>' : ''}</div>
-                            <div class="text-[11px] text-slate-500 truncate">${escapeHtml(p.role)} • Kelas: <b>${escapeHtml(p.className || '-')}</b> • ${escapeHtml(p.schoolName || '-')}</div>
+                            <div class="text-[11px] text-slate-500 truncate">${escapeHtml(p.role)} • Kelas Binaan: <b>${escapeHtml(p.className || '-')}</b> • ${escapeHtml(p.schoolName || '-')}</div>
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0">
                             ${!isActive ? `<button type="button" onclick="activateStaffProfile('${p.id}')" class="px-2.5 py-1 text-[11px] font-semibold text-indigo-700 bg-white border border-indigo-200 rounded-lg hover:bg-indigo-50">Pilih</button>` : ''}
@@ -3949,7 +4101,7 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
         }
 
         // ==========================================
-        // IMPORT SISWA LANGSUNG DI DASHBOARD GURU & WALI KELAS
+        // IMPORT & SINKRONISASI SISWA PER KELAS (TERISOLASI ANTAR KELAS)
         // ==========================================
         function openQuickStudentImportModal() {
             const mode = appState.mode;
@@ -3957,18 +4109,23 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
             const titleEl = document.getElementById('quickStudentImportTitle');
             const subEl = document.getElementById('quickStudentImportSubtitle');
             const syncLabel = document.getElementById('quickStudentSyncLabel');
+            const syncText = document.getElementById('quickStudentSyncText');
 
             document.getElementById('quickStudentImportTextarea').value = '';
             document.getElementById('quickStudentSyncAllCheckbox').checked = true;
 
             if (mode === 'wali') {
-                if (titleEl) titleEl.innerHTML = `<i class="fa-solid fa-user-plus text-indigo-600"></i><span>Import Siswa ke Kelas Binaan (${escapeHtml(appState.waliMeta?.className || '-')})</span>`;
-                if (subEl) subEl.textContent = 'Siswa akan ditambahkan ke seluruh mata pelajaran & leger wali kelas.';
-                if (syncLabel) syncLabel.classList.add('hidden');
-            } else {
-                if (titleEl) titleEl.innerHTML = `<i class="fa-solid fa-user-plus text-primary-600"></i><span>Import Siswa ke Mapel: ${escapeHtml(subj.settings?.subject || '')}</span>`;
-                if (subEl) subEl.textContent = `Menambahkan daftar siswa baru ke mata pelajaran ${subj.settings?.subject || ''}.`;
+                const waliCls = appState.waliMeta?.className || '-';
+                if (titleEl) titleEl.innerHTML = `<i class="fa-solid fa-user-plus text-indigo-600"></i><span>Import Siswa Kelas Binaan (${escapeHtml(waliCls)})</span>`;
+                if (subEl) subEl.textContent = `Siswa ditambahkan ke daftar kelas binaan ${waliCls} dan mapel yang memakai kelas ${waliCls}.`;
                 if (syncLabel) syncLabel.classList.remove('hidden');
+                if (syncText) syncText.textContent = `Sekaligus daftarkan ke mata pelajaran yang memakai kelas ${waliCls}`;
+            } else {
+                const mapelCls = subj.settings?.className || '-';
+                if (titleEl) titleEl.innerHTML = `<i class="fa-solid fa-user-plus text-primary-600"></i><span>Import Siswa: ${escapeHtml(subj.settings?.subject || '')} (Kelas ${escapeHtml(mapelCls)})</span>`;
+                if (subEl) subEl.textContent = `Khusus untuk kelas ${mapelCls} — tidak akan masuk ke kelas lain.`;
+                if (syncLabel) syncLabel.classList.remove('hidden');
+                if (syncText) syncText.textContent = `Sekaligus daftarkan ke mapel lain yang satu kelas (${mapelCls})`;
             }
 
             openModal('quickStudentImportModal');
@@ -4009,10 +4166,35 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
             }
 
             const isWaliMode = appState.mode === 'wali';
-            const syncAll = isWaliMode || Boolean(document.getElementById('quickStudentSyncAllCheckbox')?.checked);
-            const targetSubjects = syncAll ? (appState.subjects || []) : [getActiveSubject()];
+            const syncSameClass = Boolean(document.getElementById('quickStudentSyncAllCheckbox')?.checked);
+            const targetClass = isWaliMode ? (appState.waliMeta?.className || '') : (getActiveSubject().settings?.className || '');
 
             let addedCount = 0;
+
+            if (isWaliMode) {
+                appState.waliStudents = appState.waliStudents || [];
+                parsed.forEach((item, iIdx) => {
+                    const exists = appState.waliStudents.some(st =>
+                        (item.nis && item.nis !== '-' && (st.nis || '').toLowerCase() === item.nis.toLowerCase()) ||
+                        st.name.toLowerCase() === item.name.toLowerCase()
+                    );
+                    if (!exists) {
+                        appState.waliStudents.push({
+                            id: 'wst_imp_' + Date.now() + '_' + iIdx,
+                            nis: item.nis || '-',
+                            name: item.name
+                        });
+                        addedCount += 1;
+                    }
+                });
+            }
+
+            const targetSubjects = isWaliMode
+                ? (syncSameClass ? (appState.subjects || []).filter(s => isSameClass(s.settings?.className, targetClass)) : [])
+                : (syncSameClass && targetClass
+                    ? (appState.subjects || []).filter(s => s.id === getActiveSubject().id || isSameClass(s.settings?.className, targetClass))
+                    : [getActiveSubject()]);
+
             targetSubjects.forEach((subj, sIdx) => {
                 subj.students = subj.students || [];
                 parsed.forEach((item, iIdx) => {
@@ -4038,10 +4220,16 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
                             masteredTpIds: [],
                             needsHelpTpIds: []
                         });
-                        if (sIdx === 0) addedCount += 1;
+                        if (!isWaliMode && subj.id === getActiveSubject().id) {
+                            addedCount += 1;
+                        }
                     }
                 });
             });
+
+            if (!isWaliMode && syncSameClass && isSameClass(targetClass, appState.waliMeta?.className)) {
+                parsed.forEach(item => ensureStudentInWaliRoster(item.nis, item.name));
+            }
 
             closeModal('quickStudentImportModal');
             renderSubjectTabs();
@@ -4051,46 +4239,40 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
                 renderTable();
             }
             saveToLocalStorage();
-            showToast(`${addedCount} siswa baru berhasil diimpor!`);
+            showToast(`${addedCount} siswa baru berhasil diimpor ke kelas ${targetClass || '-'}!`);
         }
 
-        function syncAllStudentsAcrossSubjects() {
-            const subjects = appState.subjects || [];
-            if (subjects.length < 2) {
-                showToast('Tambahkan minimal 2 mata pelajaran untuk sinkronisasi lintas mapel.', 'warning');
+        function syncStudentsWithinSameClass() {
+            const activeSubj = getActiveSubject();
+            const targetClass = activeSubj.settings?.className || '';
+            if (!targetClass) {
+                showToast('Isi nama Kelas / Rombel terlebih dahulu pada pengaturan mapel.', 'warning');
                 return;
             }
 
-            const masterMap = new Map();
-            subjects.forEach(subj => {
-                (subj.students || []).forEach(st => {
-                    const key = getStudentKey(st.nis, st.name);
-                    if (!masterMap.has(key)) {
-                        masterMap.set(key, { nis: st.nis || '-', name: st.name });
-                    } else {
-                        const existing = masterMap.get(key);
-                        if (st.nis && st.nis !== '-') existing.nis = st.nis;
-                        if (st.name) existing.name = st.name;
-                    }
-                });
-            });
+            const sameClassSubjects = (appState.subjects || []).filter(s => isSameClass(s.settings?.className, targetClass));
+            const roster = getRosterForClass(targetClass);
 
-            subjects.forEach((subj, sIdx) => {
+            if (roster.length === 0) {
+                showToast(`Belum ada daftar siswa di kelas ${targetClass}.`, 'warning');
+                return;
+            }
+
+            sameClassSubjects.forEach((subj, sIdx) => {
                 subj.students = subj.students || [];
                 const byKey = new Map(subj.students.map(st => [getStudentKey(st.nis, st.name), st]));
                 byKey.forEach((st, key) => {
-                    const m = masterMap.get(key);
+                    const m = roster.find(r => r.key === key);
                     if (m) {
                         st.name = m.name;
                         if (m.nis && m.nis !== '-') st.nis = m.nis;
                     }
                 });
 
-                let idx = 0;
-                masterMap.forEach((m, key) => {
-                    if (!byKey.has(key)) {
+                roster.forEach((m, idx) => {
+                    if (!byKey.has(m.key)) {
                         subj.students.push({
-                            id: 'st_sync_' + Date.now() + '_' + sIdx + '_' + (idx++),
+                            id: 'st_sync_' + Date.now() + '_' + sIdx + '_' + idx,
                             nis: m.nis || '-',
                             name: m.name,
                             formatifRaw: '',
@@ -4110,10 +4292,14 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
                 });
             });
 
+            if (isSameClass(appState.waliMeta?.className, targetClass)) {
+                roster.forEach(m => ensureStudentInWaliRoster(m.nis, m.name));
+            }
+
             renderSubjectTabs();
             renderTable();
             saveToLocalStorage();
-            showToast(`Daftar ${masterMap.size} siswa disinkronkan ke seluruh mata pelajaran!`);
+            showToast(`${roster.length} siswa disinkronkan khusus untuk Kelas ${targetClass} (${sameClassSubjects.length} mapel)!`);
         }
 
         // ==========================================
@@ -4250,8 +4436,14 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
         }
 
         // ==========================================
-        // MODE WALI KELAS: LEGER, RANKING, KEHADIRAN, EKSKUL & CATATAN AI
+        // MODE WALI KELAS: KELAS BINAAN MANDIRI & MAPEL SE-KELAS
         // ==========================================
+        function getSubjectsForWaliClass() {
+            const waliClass = appState.waliMeta?.className || '';
+            if (!waliClass) return [];
+            return (appState.subjects || []).filter(s => isSameClass(s.settings?.className, waliClass));
+        }
+
         function loadWaliMetaToUI() {
             const meta = appState.waliMeta || {};
             const sInp = document.getElementById('waliSchoolNameInput');
@@ -4267,14 +4459,85 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
             appState.waliMeta.schoolName = document.getElementById('waliSchoolNameInput')?.value.trim() || '';
             appState.waliMeta.className = document.getElementById('waliClassNameInput')?.value.trim() || '';
             appState.waliMeta.teacherName = document.getElementById('waliTeacherNameInput')?.value.trim() || '';
+            renderWaliRanking();
             saveToLocalStorage();
         }
 
+        function openAddWaliStudentModal() {
+            const cls = appState.waliMeta?.className || '-';
+            const titleEl = document.getElementById('addWaliStudentClassTitle');
+            if (titleEl) titleEl.textContent = cls;
+            document.getElementById('waliNewStudentNis').value = '';
+            document.getElementById('waliNewStudentName').value = '';
+            document.getElementById('waliNewStudentSyncMapel').checked = true;
+            openModal('addWaliStudentModal');
+        }
+
+        function submitAddWaliStudent(e) {
+            e.preventDefault();
+            const nis = document.getElementById('waliNewStudentNis').value.trim() || '-';
+            const name = document.getElementById('waliNewStudentName').value.trim();
+            const syncMapel = Boolean(document.getElementById('waliNewStudentSyncMapel')?.checked);
+            if (!name) return;
+
+            ensureStudentInWaliRoster(nis, name);
+
+            if (syncMapel) {
+                const matchingSubjs = getSubjectsForWaliClass();
+                matchingSubjs.forEach((subj, idx) => {
+                    subj.students = subj.students || [];
+                    const exists = subj.students.some(st =>
+                        (nis !== '-' && (st.nis || '').toLowerCase() === nis.toLowerCase()) ||
+                        st.name.toLowerCase() === name.toLowerCase()
+                    );
+                    if (!exists) {
+                        subj.students.push({
+                            id: 'st_ws_' + Date.now() + '_' + idx,
+                            nis,
+                            name,
+                            formatifRaw: '',
+                            tugasRaw: '',
+                            utsRaw: '',
+                            uasRaw: '',
+                            formatifLogs: [],
+                            tugasLogs: [],
+                            utsLogs: [],
+                            uasLogs: [],
+                            uts: 0,
+                            uas: 0,
+                            masteredTpIds: [],
+                            needsHelpTpIds: []
+                        });
+                    }
+                });
+            }
+
+            closeModal('addWaliStudentModal');
+            renderSubjectTabs();
+            renderWaliRanking();
+            saveToLocalStorage();
+            showToast(`Siswa "${name}" ditambahkan ke kelas binaan ${appState.waliMeta?.className || '-'}.`);
+        }
+
         function buildWaliLegerData() {
-            const subjects = appState.subjects || [];
+            const waliClass = appState.waliMeta?.className || '';
+            const matchingSubjects = getSubjectsForWaliClass();
             const studentMap = new Map();
 
-            subjects.forEach(subj => {
+            (appState.waliStudents || []).forEach(wst => {
+                const key = getStudentKey(wst.nis, wst.name);
+                if (!studentMap.has(key)) {
+                    studentMap.set(key, {
+                        key,
+                        nis: wst.nis || '-',
+                        name: wst.name,
+                        scoresBySubj: {},
+                        productiveScores: []
+                    });
+                }
+            });
+
+            matchingSubjects.forEach(subj => {
                 (subj.students || []).forEach(st => {
                     const key = getStudentKey(st.nis, st.name);
                     if (!studentMap.has(key)) {
@@ -4297,7 +4560,7 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
             });
 
             const list = Array.from(studentMap.values()).map(item => {
-                const vals = subjects.map(subj => item.scoresBySubj[subj.id] ?? 0);
+                const vals = matchingSubjects.map(subj => item.scoresBySubj[subj.id] ?? 0);
                 const totalScore = vals.reduce((a, b) => a + b, 0);
                 const average = vals.length > 0 ? Number((totalScore / vals.length).toFixed(2)) : 0;
 
@@ -4317,6 +4580,7 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
 
                 return {
                     ...item,
+                    waliClass,
                     totalScore,
                     average,
                     attendance: { s: sNum, i: iNum, a: aNum },
@@ -4344,13 +4608,21 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
         }
 
         function renderWaliRanking() {
-            const subjects = appState.subjects || [];
+            const waliClass = appState.waliMeta?.className || '-';
+            const subjects = getSubjectsForWaliClass();
             const leger = buildWaliLegerData();
             const thead = document.getElementById('waliTableHead');
             const tbody = document.getElementById('waliTableBody');
             const adminTbody = document.getElementById('waliAdminTableBody');
             const topThree = document.getElementById('waliTopThreeContainer');
             const emptyState = document.getElementById('waliEmptyState');
+            const infoBanner = document.getElementById('waliClassInfoBanner');
+
+            if (infoBanner) {
+                infoBanner.innerHTML = subjects.length > 0
+                    ? `Kelas Binaan <b>${escapeHtml(waliClass)}</b> terhubung dengan <b>${subjects.length} mata pelajaran</b> pada kelas ini (${subjects.map(s => escapeHtml(s.settings?.subject || '')).join(', ')}).`
+                    : `Kelas Binaan <b>${escapeHtml(waliClass)}</b> belum memiliki mata pelajaran terdaftar. Anda tetap dapat mengelola daftar siswa kelas binaan atau mengimpor leger nilai mapel.`;
+            }
 
             if (topThree) {
                 if (leger.length === 0) {
@@ -4614,7 +4886,7 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
             if (!item) return;
 
             const meta = appState.waliMeta || {};
-            const subjects = appState.subjects || [];
+            const subjects = getSubjectsForWaliClass();
 
             const mapelRows = subjects.map((subj, idx) => {
                 const score = item.scoresBySubj[subj.id] ?? 0;
@@ -4644,7 +4916,7 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
                     <div class="space-y-1">
                         <div><span class="text-slate-500">Nama Siswa:</span> <b class="text-slate-900">${escapeHtml(item.name)}</b></div>
                         <div><span class="text-slate-500">NIS / NISN:</span> <b class="text-slate-900">${escapeHtml(item.nis || '-')}</b></div>
-                        <div><span class="text-slate-500">Kelas / Fase:</span> <b class="text-slate-900">${escapeHtml(meta.className || '-')}</b></div>
+                        <div><span class="text-slate-500">Kelas / Rombel:</span> <b class="text-slate-900">${escapeHtml(meta.className || '-')}</b></div>
                     </div>
                     <div class="space-y-1">
                         <div><span class="text-slate-500">Peringkat Kelas:</span> <b class="text-indigo-800">#${item.rank} dari ${leger.length} siswa</b></div>
@@ -4663,7 +4935,7 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
                                 <th class="border border-slate-300 px-2.5 py-2">Capaian Kompetensi (TP)</th>
                             </tr>
                         </thead>
-                        <tbody>${mapelRows}</tbody>
+                        <tbody>${mapelRows || '<tr><td colspan="4" class="border border-slate-300 p-3 text-center text-slate-400">Belum ada mata pelajaran pada kelas ini.</td></tr>'}</tbody>
                     </table>
                 </div>
 
@@ -4708,11 +4980,12 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
             const curItem = legerCur.find(x => x.key === key);
             if (!curItem) return;
 
+            const waliClass = appState.waliMeta?.className || '';
             document.getElementById('progressStudentName').textContent = `Perkembangan Nilai: ${curItem.name}`;
-            document.getElementById('progressStudentMeta').textContent = `NISN: ${curItem.nis || '-'} • Peringkat Saat Ini: #${curItem.rank}`;
+            document.getElementById('progressStudentMeta').textContent = `NISN: ${curItem.nis || '-'} • Kelas: ${waliClass} • Peringkat Saat Ini: #${curItem.rank}`;
 
             const series = periods.map(p => {
-                const subjs = p.data?.subjects || [];
+                const subjs = (p.data?.subjects || []).filter(s => isSameClass(s.settings?.className, waliClass));
                 let sum = 0;
                 let cnt = 0;
                 const bySubj = {};
@@ -4759,7 +5032,7 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
             const bodyEl = document.getElementById('progressSubjectTableBody');
             if (headEl && bodyEl) {
                 headEl.innerHTML = `<tr><th class="py-2 px-3">Mata Pelajaran</th>${series.map(pt => `<th class="py-2 px-3 text-center">${escapeHtml(pt.label)}</th>`).join('')}</tr>`;
-                const subjects = appState.subjects || [];
+                const subjects = getSubjectsForWaliClass();
                 bodyEl.innerHTML = subjects.map(subj => {
                     const sName = subj.settings?.subject || 'Mapel';
                     const sKey = sName.toLowerCase();
@@ -5007,17 +5280,21 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
                 return;
             }
 
+            const waliClass = appState.waliMeta?.className || 'X-A';
             const headerCols = lines[0].split(/[;\t|]+/).map(c => c.trim());
             const subjCols = headerCols.slice(2);
             const matchedSubjects = subjCols.map(colName => {
-                let found = (appState.subjects || []).find(s => (s.settings?.subject || '').toLowerCase() === colName.toLowerCase());
+                let found = (appState.subjects || []).find(s =>
+                    (s.settings?.subject || '').toLowerCase() === colName.toLowerCase() &&
+                    isSameClass(s.settings?.className, waliClass)
+                );
                 if (!found && colName) {
                     found = {
                         id: 'subj_w_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
                         settings: {
                             subject: colName,
                             category: /produktif|kejuruan|rpl|tkj|akuntansi|mesin|otomotif/i.test(colName) ? 'produktif' : 'umum',
-                            className: appState.waliMeta?.className || '',
+                            className: waliClass,
                             kktp: 75,
                             proportionalMidterm: false,
                             weights: { formatif: 25, tugas: 25, uts: 25, uas: 25 }
@@ -5035,6 +5312,8 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
                 if (cols.length < 2) return;
                 const nis = cols[0] || '-';
                 const name = cols[1] || `Siswa ${rIdx + 1}`;
+
+                ensureStudentInWaliRoster(nis, name);
 
                 matchedSubjects.forEach((subj, cIdx) => {
                     if (!subj) return;
@@ -5078,7 +5357,7 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
             renderSubjectTabs();
             renderWaliRanking();
             saveToLocalStorage();
-            showToast('Leger nilai multi-mapel berhasil diimpor!');
+            showToast(`Leger nilai multi-mapel untuk Kelas ${waliClass} berhasil diimpor!`);
         }
 
         // ==========================================
@@ -5105,7 +5384,7 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
                 tugas: 'Format: <code>NISN ; Nama Siswa ; Nilai Tugas/Proyek</code> (bisa beberapa nilai dipisah koma).',
                 uts: 'Format: <code>NISN ; Nama Siswa ; Nilai UTS (ASTS)</code>.',
                 uas: 'Format: <code>NISN ; Nama Siswa ; Nilai UAS (ASAS)</code>.',
-                students_only: 'Format: <code>NISN ; Nama Siswa</code> (menambahkan daftar siswa ke mata pelajaran aktif).',
+                students_only: 'Format: <code>NISN ; Nama Siswa</code> (menambahkan daftar siswa ke mapel & kelas aktif).',
                 tp: 'Format: 1 baris = 1 deskripsi Tujuan Pembelajaran (TP).'
             };
             if (helper) helper.innerHTML = helpers[type] || helpers.all;
@@ -5225,7 +5504,7 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
         function openExportHubModal() {
             const subj = getActiveSubject();
             const lbl = document.getElementById('exportActiveMapelLabel');
-            if (lbl) lbl.textContent = `${subj.settings?.subject || 'Mapel'} (${subj.settings?.className || '-'})`;
+            if (lbl) lbl.textContent = `${subj.settings?.subject || 'Mapel'} — Kelas ${subj.settings?.className || '-'}`;
             openModal('exportHubModal');
         }
 
@@ -5254,7 +5533,7 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
                 const c = calculateStudentResult(st, subj);
                 rows.push([i + 1, st.nis || '-', st.name, c.avgFormatif, c.avgTugas, c.uts, c.uas, c.finalScore, c.predicate, c.description]);
             });
-            triggerCsvDownload(`rekap_erapor_${(subj.settings?.subject || 'mapel').toLowerCase().replace(/\s+/g, '_')}.csv`, rows);
+            triggerCsvDownload(`rekap_erapor_${(subj.settings?.subject || 'mapel').toLowerCase().replace(/\s+/g, '_')}_${(subj.settings?.className || '').toLowerCase().replace(/\s+/g, '_')}.csv`, rows);
         }
 
         function exportMapelDetailedLogsCSV() {
@@ -5285,7 +5564,7 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
         }
 
         function exportWaliLegerCSV() {
-            const subjects = appState.subjects || [];
+            const subjects = getSubjectsForWaliClass();
             const leger = buildWaliLegerData();
             const rows = [
                 ['Peringkat', 'NISN', 'Nama Siswa', ...subjects.map(s => s.settings?.subject || 'Mapel'), 'Rata-rata', 'Sakit', 'Izin', 'Alpha', 'Ekskul', 'Predikat Ekskul', 'Keputusan', 'Catatan Wali Kelas']
@@ -5306,7 +5585,7 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
                     item.note || ''
                 ]);
             });
-            triggerCsvDownload('leger_lengkap_wali_kelas.csv', rows);
+            triggerCsvDownload(`leger_wali_kelas_${(appState.waliMeta?.className || 'kelas').toLowerCase().replace(/\s+/g, '_')}.csv`, rows);
         }
 
         function exportWaliAttendanceCSV() {
@@ -5429,7 +5708,7 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
         }
 
         // ==========================================
-        // MODUL LOGIKA CRUD ADMIN YANG DISESUAIKAN
+        // MODUL LOGIKA CRUD ADMIN YANG DISESUAIKAN (PER KELAS)
         // ==========================================
         function openAdminCrudModal(initialTab = 'subjects') {
             if (typeof appState !== 'undefined' && appState.authRole !== 'admin') {
@@ -5471,12 +5750,12 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
             const copyWrap = document.getElementById('adminSubjectCopyStudentsWrap');
 
             if (editIdEl) editIdEl.value = '';
-            if (titleEl) titleEl.textContent = 'Tambah Mata Pelajaran / Kelas';
+            if (titleEl) titleEl.textContent = 'Tambah Mata Pelajaran (1 Mapel = 1 Kelas)';
             if (document.getElementById('adminSubjectNameInput')) document.getElementById('adminSubjectNameInput').value = '';
             if (document.getElementById('adminSubjectCategoryInput')) document.getElementById('adminSubjectCategoryInput').value = 'umum';
             if (document.getElementById('adminSubjectKktpInput')) document.getElementById('adminSubjectKktpInput').value = '75';
             if (document.getElementById('adminSubjectClassInput')) {
-                document.getElementById('adminSubjectClassInput').value = appState?.waliMeta?.className || '';
+                document.getElementById('adminSubjectClassInput').value = getActiveSubject().settings?.className || '';
             }
             if (document.getElementById('adminSubjectCopyStudentsCheckbox')) {
                 document.getElementById('adminSubjectCopyStudentsCheckbox').checked = true;
@@ -5491,7 +5770,7 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
             if (!subj) return;
 
             document.getElementById('adminSubjectEditId').value = subj.id;
-            document.getElementById('adminSubjectFormTitle').textContent = `Edit Mata Pelajaran: ${subj.settings?.subject || ''}`;
+            document.getElementById('adminSubjectFormTitle').textContent = `Edit Mapel-Kelas: ${subj.settings?.subject || ''} (${subj.settings?.className || '-'})`;
             document.getElementById('adminSubjectNameInput').value = subj.settings?.subject || '';
             document.getElementById('adminSubjectCategoryInput').value = subj.settings?.category || 'umum';
             document.getElementById('adminSubjectKktpInput').value = subj.settings?.kktp ?? 75;
@@ -5511,7 +5790,7 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
             const className = document.getElementById('adminSubjectClassInput').value.trim();
             const copyStudents = Boolean(document.getElementById('adminSubjectCopyStudentsCheckbox')?.checked);
 
-            if (!name) return;
+            if (!name || !className) return;
 
             if (editId) {
                 const subj = (appState.subjects || []).find(s => s.id === editId);
@@ -5523,35 +5802,33 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
                     subj.settings.className = className;
                 }
                 resetAdminSubjectForm();
-                showToast(`Mata pelajaran "${name}" diperbarui.`);
+                showToast(`Mapel "${name}" (Kelas ${className}) diperbarui.`);
             } else {
-                const curSubj = getActiveSubject();
-                const copiedStudents = copyStudents && curSubj
-                    ? (curSubj.students || []).map((st, idx) => ({
-                        id: 'st_ac_' + Date.now() + '_' + idx,
-                        nis: st.nis || '-',
-                        name: st.name,
-                        formatifRaw: '',
-                        tugasRaw: '',
-                        utsRaw: '',
-                        uasRaw: '',
-                        formatifLogs: [],
-                        tugasLogs: [],
-                        utsLogs: [],
-                        uasLogs: [],
-                        uts: 0,
-                        uas: 0,
-                        masteredTpIds: [],
-                        needsHelpTpIds: []
-                    }))
-                    : [];
+                const sameClassRoster = copyStudents ? getRosterForClass(className) : [];
+                const copiedStudents = sameClassRoster.map((st, idx) => ({
+                    id: 'st_ac_' + Date.now() + '_' + idx,
+                    nis: st.nis || '-',
+                    name: st.name,
+                    formatifRaw: '',
+                    tugasRaw: '',
+                    utsRaw: '',
+                    uasRaw: '',
+                    formatifLogs: [],
+                    tugasLogs: [],
+                    utsLogs: [],
+                    uasLogs: [],
+                    uts: 0,
+                    uas: 0,
+                    masteredTpIds: [],
+                    needsHelpTpIds: []
+                }));
 
                 const newSubj = {
                     id: 'subj_' + Date.now(),
                     settings: {
                         subject: name,
                         category,
-                        className: className || appState?.waliMeta?.className || '',
+                        className,
                         kktp,
                         proportionalMidterm: false,
                         weights: { formatif: 25, tugas: 25, uts: 25, uas: 25 }
@@ -5562,7 +5839,7 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
                 appState.subjects.push(newSubj);
                 appState.activeSubjectId = newSubj.id;
                 resetAdminSubjectForm();
-                showToast(`Mata pelajaran "${name}" ditambahkan.`);
+                showToast(`Mapel "${name}" (Kelas ${className}) ditambahkan.`);
             }
 
             afterAdminCrudChange();
@@ -5603,10 +5880,10 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
                     <div class="flex items-center justify-between gap-2 p-3 rounded-xl border ${isActive ? 'bg-indigo-50/60 border-indigo-200' : 'bg-slate-50 border-slate-200'} text-xs">
                         <div class="min-w-0">
                             <div class="font-bold text-slate-900 truncate">
-                                ${escapeHtml(stg.subject || 'Mapel')}
+                                ${escapeHtml(stg.subject || 'Mapel')} — <span class="text-indigo-700">Kelas ${escapeHtml(stg.className || '-')}</span>
                                 <span class="ml-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold ${isProd ? 'bg-purple-100 text-purple-800' : 'bg-slate-200 text-slate-700'}">${isProd ? 'Produktif' : 'Umum'}</span>
                             </div>
-                            <div class="text-[11px] text-slate-500 mt-0.5">Kelas: <b>${escapeHtml(stg.className || '-')}</b> • KKTP: <b>${stg.kktp ?? 75}</b> • Siswa: <b>${(s.students || []).length}</b></div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">KKTP: <b>${stg.kktp ?? 75}</b> • Siswa Terdaftar: <b>${(s.students || []).length}</b></div>
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0">
                             <button type="button" onclick="editAdminSubjectCrud('${s.id}')" class="px-2.5 py-1 text-[11px] font-semibold text-indigo-700 bg-white border border-indigo-200 rounded-lg hover:bg-indigo-50">
@@ -5621,26 +5898,35 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
             }).join('');
         }
 
-        function collectMasterStudentsList() {
-            const map = new Map();
+        function collectStudentsGroupedByClass() {
+            const results = [];
+            const seen = new Set();
+
+            const register = (className, nis, name) => {
+                const cls = String(className || '-').trim() || '-';
+                const sKey = getStudentKey(nis, name);
+                const composite = `${normalizeClassKey(cls)}||${sKey}`;
+                if (!seen.has(composite)) {
+                    seen.add(composite);
+                    results.push({ composite, className: cls, studentKey: sKey, nis: nis || '-', name });
+                }
+            };
+
+            if (appState.waliMeta?.className) {
+                (appState.waliStudents || []).forEach(st => register(appState.waliMeta.className, st.nis, st.name));
+            }
             (appState.subjects || []).forEach(subj => {
-                (subj.students || []).forEach(st => {
-                    const key = getStudentKey(st.nis, st.name);
-                    if (!map.has(key)) {
-                        map.set(key, { key, nis: st.nis || '-', name: st.name });
-                    } else {
-                        const cur = map.get(key);
-                        if (st.nis && st.nis !== '-') cur.nis = st.nis;
-                        if (st.name) cur.name = st.name;
-                    }
-                });
+                const cls = subj.settings?.className || '-';
+                (subj.students || []).forEach(st => register(cls, st.nis, st.name));
             });
-            return Array.from(map.values());
+
+            return results;
         }
 
         function resetAdminStudentForm() {
             document.getElementById('adminStudentOriginalKey').value = '';
-            document.getElementById('adminStudentFormTitle').textContent = 'Tambah Siswa ke Seluruh Mata Pelajaran';
+            document.getElementById('adminStudentFormTitle').textContent = 'Tambah Siswa ke Kelas Tertentu';
+            document.getElementById('adminStudentTargetClassInput').value = getActiveSubject().settings?.className || appState.waliMeta?.className || '';
             document.getElementById('adminStudentNisInput').value = '';
             document.getElementById('adminStudentNameInput').value = '';
             document.getElementById('adminStudentCancelEditBtn')?.classList.add('hidden');
@@ -5648,13 +5934,14 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
             if (btn) btn.innerHTML = `<i class="fa-solid fa-user-plus mr-1"></i>Simpan Data Siswa`;
         }
 
-        function editAdminStudentCrud(encodedKey) {
-            const key = decodeURIComponent(encodedKey);
-            const item = collectMasterStudentsList().find(x => x.key === key);
+        function editAdminStudentCrud(encodedComposite) {
+            const composite = decodeURIComponent(encodedComposite);
+            const item = collectStudentsGroupedByClass().find(x => x.composite === composite);
             if (!item) return;
 
-            document.getElementById('adminStudentOriginalKey').value = item.key;
-            document.getElementById('adminStudentFormTitle').textContent = `Edit Master Siswa: ${item.name}`;
+            document.getElementById('adminStudentOriginalKey').value = item.composite;
+            document.getElementById('adminStudentFormTitle').textContent = `Edit Siswa Kelas ${item.className}: ${item.name}`;
+            document.getElementById('adminStudentTargetClassInput').value = item.className;
             document.getElementById('adminStudentNisInput').value = item.nis === '-' ? '' : item.nis;
             document.getElementById('adminStudentNameInput').value = item.name;
             document.getElementById('adminStudentCancelEditBtn')?.classList.remove('hidden');
@@ -5664,29 +5951,35 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
 
         function saveAdminStudentCrud(e) {
             e.preventDefault();
-            const origKey = document.getElementById('adminStudentOriginalKey').value.trim();
+            const origComposite = document.getElementById('adminStudentOriginalKey').value.trim();
+            const targetClass = document.getElementById('adminStudentTargetClassInput').value.trim();
             const nis = document.getElementById('adminStudentNisInput').value.trim() || '-';
             const name = document.getElementById('adminStudentNameInput').value.trim();
-            if (!name) return;
+            if (!name || !targetClass) return;
 
-            const matchFn = (st) => {
-                const k = getStudentKey(st.nis, st.name);
-                if (origKey) return k === origKey;
-                return (nis !== '-' && (st.nis || '').toLowerCase() === nis.toLowerCase()) || st.name.toLowerCase() === name.toLowerCase();
-            };
-
-            if (origKey) {
+            if (origComposite) {
+                const [origClsNorm, origSKey] = origComposite.split('||');
                 (appState.subjects || []).forEach(subj => {
+                    if (normalizeClassKey(subj.settings?.className) !== origClsNorm) return;
                     (subj.students || []).forEach(st => {
-                        if (matchFn(st)) {
+                        if (getStudentKey(st.nis, st.name) === origSKey) {
                             st.nis = nis;
                             st.name = name;
                         }
                     });
                 });
-                showToast(`Data siswa "${name}" diperbarui di seluruh mapel.`);
+                if (normalizeClassKey(appState.waliMeta?.className) === origClsNorm) {
+                    (appState.waliStudents || []).forEach(st => {
+                        if (getStudentKey(st.nis, st.name) === origSKey) {
+                            st.nis = nis;
+                            st.name = name;
+                        }
+                    });
+                }
+                showToast(`Data siswa "${name}" pada kelas ${targetClass} diperbarui.`);
             } else {
                 (appState.subjects || []).forEach((subj, sIdx) => {
+                    if (!isSameClass(subj.settings?.className, targetClass)) return;
                     subj.students = subj.students || [];
                     const exists = subj.students.some(st =>
                         (nis !== '-' && (st.nis || '').toLowerCase() === nis.toLowerCase()) ||
@@ -5712,7 +6005,10 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
                         });
                     }
                 });
-                showToast(`Siswa "${name}" ditambahkan ke seluruh mapel.`);
+                if (isSameClass(appState.waliMeta?.className, targetClass)) {
+                    ensureStudentInWaliRoster(nis, name);
+                }
+                showToast(`Siswa "${name}" ditambahkan khusus ke kelas ${targetClass}.`);
             }
 
             resetAdminStudentForm();
@@ -5720,24 +6016,31 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
             renderAdminStudentsCrudList();
         }
 
-        function deleteAdminStudentCrud(encodedKey) {
-            const key = decodeURIComponent(encodedKey);
+        function deleteAdminStudentCrud(encodedComposite) {
+            const composite = decodeURIComponent(encodedComposite);
+            const [clsNorm, sKey] = composite.split('||');
+
             (appState.subjects || []).forEach(subj => {
-                subj.students = (subj.students || []).filter(st => getStudentKey(st.nis, st.name) !== key);
+                if (normalizeClassKey(subj.settings?.className) !== clsNorm) return;
+                subj.students = (subj.students || []).filter(st => getStudentKey(st.nis, st.name) !== sKey);
             });
 
-            if (document.getElementById('adminStudentOriginalKey')?.value === key) {
+            if (normalizeClassKey(appState.waliMeta?.className) === clsNorm) {
+                appState.waliStudents = (appState.waliStudents || []).filter(st => getStudentKey(st.nis, st.name) !== sKey);
+            }
+
+            if (document.getElementById('adminStudentOriginalKey')?.value === composite) {
                 resetAdminStudentForm();
             }
             afterAdminCrudChange();
             renderAdminStudentsCrudList();
-            showToast('Siswa dihapus dari seluruh mata pelajaran.');
+            showToast('Siswa dihapus dari kelas terkait.');
         }
 
         function renderAdminStudentsCrudList() {
             const container = document.getElementById('adminStudentsCrudList');
             if (!container) return;
-            const list = collectMasterStudentsList();
+            const list = collectStudentsGroupedByClass();
             if (list.length === 0) {
                 container.innerHTML = `<p class="text-xs text-slate-400 italic py-4 text-center">Belum ada data siswa.</p>`;
                 return;
@@ -5746,14 +6049,17 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
             container.innerHTML = list.map((st, idx) => `
                 <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
                     <div class="min-w-0">
-                        <div class="font-bold text-slate-900 truncate">${idx + 1}. ${escapeHtml(st.name)}</div>
+                        <div class="font-bold text-slate-900 truncate">
+                            ${idx + 1}. ${escapeHtml(st.name)}
+                            <span class="ml-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">Kelas ${escapeHtml(st.className)}</span>
+                        </div>
                         <div class="text-[11px] text-slate-500">NISN: <b>${escapeHtml(st.nis || '-')}</b></div>
                     </div>
                     <div class="flex items-center gap-1.5 shrink-0">
-                        <button type="button" onclick="editAdminStudentCrud('${encodeURIComponent(st.key)}')" class="px-2.5 py-1 text-[11px] font-semibold text-indigo-700 bg-white border border-indigo-200 rounded-lg hover:bg-indigo-50">
+                        <button type="button" onclick="editAdminStudentCrud('${encodeURIComponent(st.composite)}')" class="px-2.5 py-1 text-[11px] font-semibold text-indigo-700 bg-white border border-indigo-200 rounded-lg hover:bg-indigo-50">
                             <i class="fa-solid fa-pen mr-1"></i>Edit
                         </button>
-                        <button type="button" onclick="deleteAdminStudentCrud('${encodeURIComponent(st.key)}')" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg" title="Hapus Siswa">
+                        <button type="button" onclick="deleteAdminStudentCrud('${encodeURIComponent(st.composite)}')" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg" title="Hapus Siswa dari Kelas Ini">
                             <i class="fa-solid fa-trash-can"></i>
                         </button>
                     </div>
@@ -5875,7 +6181,7 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
                                 ${escapeHtml(p.name)}
                                 ${isActive ? '<span class="ml-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-600 text-white">Aktif</span>' : ''}
                             </div>
-                            <div class="text-[11px] text-slate-500 truncate">${escapeHtml(p.role)} • Kelas: <b>${escapeHtml(p.className || '-')}</b> • ${escapeHtml(p.schoolName || '-')}</div>
+                            <div class="text-[11px] text-slate-500 truncate">${escapeHtml(p.role)} • Kelas Binaan: <b>${escapeHtml(p.className || '-')}</b> • ${escapeHtml(p.schoolName || '-')}</div>
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0">
                             ${!isActive ? `<button type="button" onclick="activateAdminStaffCrud('${p.id}')" class="px-2.5 py-1 text-[11px] font-semibold text-indigo-700 bg-white border border-indigo-200 rounded-lg hover:bg-indigo-50">Pilih</button>` : ''}
@@ -5909,7 +6215,7 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
         window.handleQuickStudentFileUpload = handleQuickStudentFileUpload;
         window.processQuickStudentImport = processQuickStudentImport;
         window.openRemedialSheetModal = openRemedialSheetModal;
-        window.syncAllStudentsAcrossSubjects = syncAllStudentsAcrossSubjects;
+        window.syncStudentsWithinSameClass = syncStudentsWithinSameClass;
         window.selectSubject = selectSubject;
         window.handleSettingsChange = handleSettingsChange;
         window.setDefaultWeights = setDefaultWeights;
@@ -5930,6 +6236,8 @@ create policy "Akses Publik eRapor" on public.erapor_periods for all using (true
         window.autoAssignTpForAllStudents = autoAssignTpForAllStudents;
         window.renderTable = renderTable;
         window.saveWaliMeta = saveWaliMeta;
+        window.openAddWaliStudentModal = openAddWaliStudentModal;
+        window.submitAddWaliStudent = submitAddWaliStudent;
         window.renderWaliRanking = renderWaliRanking;
         window.updateWaliDirectScore = updateWaliDirectScore;
         window.updateWaliAttendance = updateWaliAttendance;
